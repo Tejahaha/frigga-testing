@@ -1,0 +1,28 @@
+﻿{"id":"05","input":"Hello World","options":{},"owner":"direct","expected":"hello-world","actual":"hello-world","status":"Pass"}
+{"id":"06","input":"Déjà Vu!","options":{},"owner":"direct","expected":"deja-vu","actual":"deja-vu","status":"Pass"}
+{"id":"07","input":"APISection","options":{},"owner":"direct","expected":"api-section","actual":"api-section","status":"Pass"}
+{"id":"08","input":"fooBar","options":{"decamelize":false},"owner":"direct","expected":"foobar","actual":"foobar","status":"Pass"}
+{"id":"09","input":"a.b.c","options":{"separator":"."},"owner":"direct","expected":"a.b.c","actual":"a.b.c","status":"Pass"}
+{"id":"10","input":"foo bar","options":{"separator":"$1"},"owner":"direct","expected":"foo$1bar","actual":"foo$1bar","status":"Pass"}
+{"id":"11","input":"","options":{},"owner":"direct","expected":"","actual":"","status":"Pass"}
+{"id":"12","input":"@","options":{"transliterate":true,"decamelize":false,"lowercase":false,"customReplacements":[["@","HelloWorld"]]},"owner":"direct","expected":"HelloWorld","actual":"HelloWorld","status":"Pass"}
+{"id":"12","input":"@","options":{"transliterate":false,"decamelize":false,"lowercase":false,"customReplacements":[["@","HelloWorld"]]},"owner":"direct","expected":"HelloWorld","actual":"HelloWorld","status":"Pass"}
+{"id":"22","input":"Hello World","options":{},"owner":"direct","expected":"hello-world","actual":"hello-world","status":"Pass"}
+{"id":"S01","input":"foo_bar","options":{"separator":"_"},"owner":"direct","expected":"foo_bar","actual":"foo_bar","status":"Pass"}
+{"id":"S01","input":"foo bar","options":{"separator":"_"},"owner":"direct","expected":"foo_bar","actual":"foo_bar","status":"Pass"}
+{"id":"S02","input":"Café","options":{"transliterate":false,"customReplacements":[["Cafe\u0301","done"]]},"owner":"direct","expected":"café","actual":"café","status":"Pass"}
+{"id":"S02","input":"Cafe\u0301","options":{"transliterate":false,"customReplacements":[["Cafe\u0301","done"]]},"owner":"direct","expected":"done","actual":"done","status":"Pass"}
+{"id":"S03","input":"a____b","options":{"separator":"__"},"owner":"direct","expected":"a__b","actual":"a__b","status":"Pass"}
+{"id":"S03","input":"__a__b__","options":{"separator":"__"},"owner":"direct","expected":"a__b","actual":"a__b","status":"Pass"}
+{"id":"S03","input":"a____b","options":{"separator":"__","preserveCharacters":["_"]},"owner":"direct","expected":"a__b","actual":"a__b","status":"Pass"}
+{"id":"S04","input":"ÖPNV24Ticket","options":{"transliterate":false},"owner":"direct","expected":"öpnv-24-ticket","actual":"öpnv-24-ticket","status":"Pass"}
+{"id":"S04","input":"ÖPNV24Ticket","options":{"transliterate":false,"decamelize":false},"owner":"direct","expected":"öpnv24ticket","actual":"öpnv24ticket","status":"Pass"}
+{"id":"S05","input":"@","options":{"locale":"sv","customReplacements":[["@","RäksmörgåsMenu"]]},"owner":"direct","expected":"raksmorgas-menu","actual":"raksmorgas-menu","status":"Pass"}
+{"id":"S05","input":"@","options":{"locale":"de","customReplacements":[["@","RäksmörgåsMenu"]]},"owner":"direct","expected":"raeksmoergas-menu","actual":"raeksmoergas-menu","status":"Pass"}
+{"id":"S06","input":"foo","options":{},"owner":"A","expected":"foo","actual":"foo","status":"Pass"}
+{"id":"S06","input":"foo","options":{},"owner":"A","expected":"foo-2","actual":"foo-2","status":"Pass"}
+{"id":"S06","input":"foo 2","options":{},"owner":"A","expected":"foo-2-2","actual":"foo-2-2","status":"Pass"}
+{"id":"S06","input":"foo","options":{},"owner":"B","expected":"foo","actual":"foo","status":"Pass"}
+{"id":"S06","input":"foo","options":{},"owner":"B","expected":"foo-2","actual":"foo-2","status":"Pass"}
+{"id":"S06","input":"foo","options":{},"owner":"A","expected":"foo-3","actual":"foo-3","status":"Pass"}
+{"id":"S07","input":"red blue","options":{"separator":"_"},"owner":"direct","expected":"red_blue","actual":"red_blue","status":"Pass"}

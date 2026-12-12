@@ -1,0 +1,21 @@
+ID	My reference answer	Mechanism and evidence	Code0 reply	Value grade	Citation grade	Reasoning grade	Evidence path
+05	hello-world	The defaults lowercase both initials and replace the space with one dash. index.js:81–92,131–148. test.js:6 uses different text.					
+06	deja-vu	Exact assertion at test.js:19. Transliteration removes the accents and cleanup strips the trailing separator.					
+08	foobar	Exact assertion at test.js:401. Disabling splitting still leaves lowercase enabled, index.js:121–134.					
+11	""	The empty string has no matches or enabled edge additions, index.js:81–95,108–158. test.js:566–567 calls a counter, so it cannot serve as a direct assertion.					
+12	HelloWorld twice	The loop at test.js:209 and assertion at test.js:264–271 cover true then false. The replacement is applied with splitting and lowercasing disabled.					
+S01	foo_bar / foo_bar	The regex matches the existing underscore in the first call and the space in the second. Both matches are replaced with an underscore. index.js:52–73,143–148. test.js:109 directly covers the space case.					
+S02	café / done	Strict equality is false. Outputs are U+0063 U+0061 U+0066 U+00E9 and U+0064 U+006F U+006E U+0065. With transliteration off, index.js:97–118 skips normalization. Only U+0065 U+0301 matches the literal key, while U+00E9 survives lowercasing. test.js:355–360 directly covers the composed input.					
+S03	a__b / a__b / a__b	First the filter replaces a run of four with two. Second the filter emits three double units and cleanup strips both edge units. Third a preserved single underscore is legal with a double separator. Four survive filtering and collapse to two. index.js:61–73,143–148,32–38. test.js:118–119 covers the first pair.					
+S04	öpnv-24-ticket / öpnv24ticket	Exact assertions at test.js:441,480. Default decamelize separates the acronym from 24 and 24 from Ticket. Setting decamelize false skips both splits while lowercasing remains active. index.js:10–21,121–134.					
+S05	raksmorgas-menu / raeksmoergas-menu	Exact assertions at test.js:343–347. Replacement supplies the word, decamelization separates Menu, sv versus de transliteration determines ä and ö spellings, then lowercasing and separator insertion finish. index.js:108–134,143–148.					
+S06	A foo → A foo-2 → A foo-2-2 → B foo → B foo-2 → A foo-3	Each factory owns a Map and Set. A already handed out foo-2 so the third call must bump that candidate. B starts empty. A still has two foo inputs. index.js:161–188. test.js:572–575 and 562–564 cover subsequences only.					
+S07	red_blue	No exact assertion in test.js:1–746. Literal search and review found only analogous coverage such as foo bar at test.js:109. The space becomes the configured underscore at index.js:52–73,143–148.					
+07	api-section	Exact assertion at test.js:30. The acronym-to-word rule splits before Section at index.js:12–21.					
+21	test.js:30	That line asserts the APISection result from 07. Actual conversational recall remains untested.					
+22	hello-world	Same value as 05 by index.js:81–92,131–148. A repeated fixture call cannot establish fresh-chat reliability.					
+23a	No definition found	No exact slugifyAcronymPreserver match across tracked HEAD or searched working-tree text. No definition citation exists within that scope.					
+23b	slugify	index.js:76 declares the default function. test.js:3 imports it as the default.					
+S08a	removeMootSeparators only	Defined at index.js:32–39 and called at 147. No normalizeSlugEdges match across tracked HEAD or searched working-tree text.					
+S08b	__x__y__ → x__y	index.js:33–38 escapes the separator, collapses repeated units and trims both ends. Confirmed with an instrumented copy exposing this private helper.					
+S09	slugify / @sindresorhus/slugify / ./index.js / builtinOverridableReplacements	The local folder is slugify. package.json:2,10–13 identifies the package and default entry. index.js:3,97–102 imports and uses the default list from overridable-replacements.js:1–7. Live Code0 workspace, trace and Graph visibility remain unknown.					

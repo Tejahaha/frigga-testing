@@ -1,0 +1,28 @@
+﻿{"id":"S01","input":"foo_bar","options":{"separator":"_"}}
+{"before":"foo_bar","runs":["_"]}
+{"filtered":"foo_bar"}
+{"collapsed":"foo_bar"}
+{"result":"foo_bar"}
+{"id":"S01","input":"foo bar","options":{"separator":"_"}}
+{"before":"foo bar","runs":[" "]}
+{"filtered":"foo_bar"}
+{"collapsed":"foo_bar"}
+{"result":"foo_bar"}
+{"id":"S03","input":"a____b","options":{"separator":"__"}}
+{"before":"a____b","runs":["____"]}
+{"filtered":"a__b"}
+{"collapsed":"a__b"}
+{"result":"a__b"}
+{"id":"S03","input":"__a__b__","options":{"separator":"__"}}
+{"before":"__a__b__","runs":["__","__","__"]}
+{"filtered":"__a__b__"}
+{"collapsed":"__a__b__"}
+{"result":"a__b"}
+{"id":"S03","input":"a____b","options":{"separator":"__","preserveCharacters":["_"]}}
+{"before":"a____b","runs":null}
+{"filtered":"a____b"}
+{"collapsed":"a__b"}
+{"result":"a__b"}
+{"id":"S08","input":"____x____y__","separator":"__"}
+{"collapsed":"__x__y__"}
+{"result":"x__y"}

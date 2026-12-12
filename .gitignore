@@ -1,0 +1,6 @@
+captures/*
+!captures/.gitkeep
+node_modules/
+.env
+.env.*
+*.log
