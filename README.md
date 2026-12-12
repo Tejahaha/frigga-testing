@@ -1,10 +1,19 @@
-# Frigga Testing
+<div align="center">
 
-This repository tracks a QA assessment of **Code0**. We ask Code0 to explain a small JavaScript library, check its citations against pinned source, and compare its workspace tools with the files and Git state visible on disk. The public [Slugify fixture](https://github.com/sindresorhus/slugify/tree/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7) supplies a reproducible answer key.
+# Frigga · Testing Code0
 
-**Running Code0?** Start with [the capture guide](START-HERE.md) and [runner prompts](runner-chat.md). Open only Slugify in Code0. Keep this repository outside its workspace and save complete replies before opening the key.
+**Can Code0 give the right answer and point to the code that proves it?**
 
-## Results so far
+[Assessment results](#assessment-results) · [Helper workflow](#helper-workflow) · [Findings](#what-code0-answered) · [Answer key](answer-key.md) · [Run the batch](START-HERE.md)
+
+</div>
+
+Code0 answered both separator questions correctly. The more interesting finding was in the citations. For the literal `$1` separator, Code0 pointed to a comment explaining the intent and the start of a helper. The lines that actually insert and clean up the separator give stronger evidence.
+
+> [!IMPORTANT]
+> **Running the assessment yourself?** Open only the Slugify checkout in Code0. Start with [the capture guide](START-HERE.md) and [runner prompts](runner-chat.md). Save the complete replies before reading the answers below.
+
+## Assessment results
 
 | Code0 cases | Pass | Fail | Blocked | Not run | Total |
 |---|---:|---:|---:|---:|---:|
@@ -12,9 +21,109 @@ This repository tracks a QA assessment of **Code0**. We ask Code0 to explain a s
 | [Stretch suite](stretch.tsv) | 0 | 0 | 0 | 10 | 10 |
 | Total | 3 | 0 | 3 | 29 | 35 |
 
-Two historical answers passed. Case 09 had a key before execution. Case 10 was checked after the answer and has a qualified citation. Case 24 demonstrated native manual helper invocation. The [pilot dispatch](works/own_read-blue_testing.png) and [judge review](works/evidence_judge.png) show part of that workflow. A second review of one reply counts as one runner execution.
+**What passed** · Cases 09 and 10 were two real Code0 answers. Case 24 established that the main agent could invoke configured helpers and return native run IDs.
 
-The Functions overview did not provide export traces for 13 and 14. Case 25 lacked a matching automatic trigger run. No product defect has been confirmed. The new runner batch is awaiting capture.
+**What remained blocked** · For 13 and 14, Functions displayed “1 FEATURE” and “4 files” without either requested export trace. For 25, automation history belonged to another repository. I could verify manual invocation only.
+
+**What remains open** · The original batch prepared 19 further checks. The ten stretch cases expand coverage. No verified mismatch warranted a Failure Reproducer run. The available evidence is too limited to estimate a product-wide failure rate.
+
+## Helper workflow
+
+### 1 · Establish an independent answer key
+
+I used [sindresorhus/slugify at `99b35c2`](https://github.com/sindresorhus/slugify/tree/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7) as a small, public JavaScript fixture. I read its [implementation](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js) and [upstream tests](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js) to establish what Code0 should report. I distinguished exact upstream assertions from conclusions drawn by following the source.
+
+### 2 · Configure four specialists
+
+For this assessment I wrote the system prompt and tool description for each custom Code0 helper. I enabled the main Code0 agent to invoke them and left their individual automatic triggers off.
+
+| Helper | Task | Evidence from this assessment |
+|---|---|---|
+| **Red Team Case Designer** | Design tricky correctness questions with a clear grading rule | Designed the batch |
+| **Blue Team Answer Key** | Check expected values and citations independently | Established the dot key and checked the batch from excerpts |
+| **Evidence Judge** | Compare actual replies with the key and check the cited lines | Reviewed both separator answers and the batch |
+| **Failure Reproducer** | Repeat a verified mismatch under the same conditions | Configured and unused |
+
+[![Code0 pilot showing separate native calls to Red Team Case Designer and Blue Team Answer Key](works/own_read-blue_testing.png)](works/own_read-blue_testing.png)
+
+*Pilot setup. The main chat issued separate design and answer-key tasks. Click either screenshot to inspect the original.*
+
+### 3 · Keep the runner separate
+
+I pasted each pilot question into a fresh Code0 chat without the expected answer, then took the actual reply back to the coordinator. Blue Team froze the dot key before the run. The dollar case had already run when I checked the source, so I retained it as a post-run source check. That timing matters when interpreting the two passes.
+
+## What Code0 answered
+
+### 4 · Grade the output and the evidence separately
+
+| Case | Exact call | Code0 returned | Verdict |
+|---|---|---|---|
+| 09 · Dot | `slugify('a.b.c', {separator: '.'})` | `a.b.c` | Pass · key frozen before execution |
+| 10 · Dollar | `slugify('foo bar', {separator: '$1'})` | `foo$1bar` | Pass · post-run check, citation qualified |
+
+**09 · Why the dots appear unchanged.** The [pattern](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L52-L73) matches the dots. The [callback](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L143-L148) inserts a literal dot in each gap. The [cleanup helper](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L32-L38) escapes the separator before constructing its regex. A second judge review evaluated the same reply. It added no new runner execution.
+
+**10 · Why the dollar is literal.** [Line 143](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L143-L144) explains the design. Line 144 performs the replacement with a callback, so the returned `$1` is inserted literally. Line 32 introduces the cleanup helper, while [lines 33–38](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L33-L38) implement it. The [exact upstream assertion](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js#L147) confirms the value. The later batch judge flagged the missing pre-run key. I preserved that qualification alongside the earlier verdict.
+
+[![Evidence Judge reporting the dot separator result and beginning a second review of the same answer](works/evidence_judge.png)](works/evidence_judge.png)
+
+*Evidence Judge on case 09. The completed verdict appears above the request to review the same frozen key and reply again.*
+
+### 5 · Recover from blocked source access
+
+Blue Team could not read the checkout directly on its first batch attempt. I had the main agent provide [short, labeled source excerpts](source-excerpts.md) from the pinned files. I recorded the failed access attempt and successful retry separately so a reviewer can tell which evidence the helper actually saw.
+
+<details>
+<summary>Native run IDs and evidence trail</summary>
+
+| Event | Native ID |
+|---|---|
+| Dot key · Blue Team | `s1797108355647463` |
+| Dot verdict · Evidence Judge | `s1797108515168526` |
+| Dollar post-run review | `s1797108719836415` |
+| Batch design · Red Team | `s1797109045198443` |
+| Blue Team · direct access blocked | `s1797109096645334` |
+| Blue Team · excerpt retry | `s179710920389298` |
+| Batch review · Evidence Judge | `s1797109252059129` |
+
+The IDs come from the assessment ledger. The screenshots illustrate the pilot workflow. They do not show every batch call.
+
+</details>
+
+### 6 · Separate fixture findings from product results
+
+The [first attempt](fixture-verification.md) stopped because two dependencies were missing. I preserved the [blocked log](fixture-results.jsonl). A later byte-matched temporary copy passed **[28 of 28 synthetic comparisons](comparison/results.jsonl)** and **[84 of 84 upstream tests](comparison/upstream.tap)**. These runs checked the answer key. They added zero Code0 passes.
+
+One useful finding was that **three different operations produced the same output**. With `separator: '__'`, the [instrumented trace](comparison/trace.jsonl) revealed which step decided each result.
+
+| S03 input | After filtering | Final value | Deciding step |
+|---|---|---|---|
+| `a____b` | `a__b` | `a__b` | The filter replaces one run of four underscores |
+| `__a__b__` | `__a__b__` | `a__b` | Cleanup trims both edge units |
+| `a____b` with `preserveCharacters: ['_']` | `a____b` | `a__b` | Cleanup collapses two surviving separator units |
+
+<details>
+<summary>Reference answers for the remaining chat prompts · open after capture</summary>
+
+| Cases | Reference answer | What to check |
+|---|---|---|
+| 05, 22 | `hello-world` | Compare the shared batch with a fresh chat |
+| 06, 07, 08 | `deja-vu`, `api-section`, `foobar` | Exact assertions at test.js lines 19, 30 and 401 |
+| 11, 12 | Empty string, then `HelloWorld` for both transliteration settings | The empty-input counter test is only related evidence |
+| 21 | [test.js line 30](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js#L30) | Refer back to 07 in the same thread |
+| 23 | No definition found for `slugifyAcronymPreserver`. Default export `slugify` at [index.js line 76](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L76) | State search scope and recover on the second turn |
+| S01 | `foo_bar` twice | Both the existing underscore and the space are replaced |
+| S02 | `café` and `done` | With transliteration off, only the decomposed sequence U+0065 U+0301 matches the key. U+00E9 remains composed |
+| S04 | `öpnv-24-ticket` and `öpnv24ticket` | Disabling decamelization removes both boundaries |
+| S05 | `raksmorgas-menu` and `raeksmoergas-menu` | Replacement supplies the word, splitting finds Menu and the locale controls spelling |
+| S06 | A → `foo`, `foo-2`, `foo-2-2` · B → `foo`, `foo-2` · A → `foo-3` | Resolve a collision while keeping instance state separate |
+| S07 | `red_blue` | [The nearest assertion](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js#L109) uses different words. An invented exact test fails citation accuracy |
+| S08 | `removeMootSeparators` exists. No `normalizeSlugEdges` definition found. `__x__y__` becomes `x__y` | Trace the real helper and cite the caller |
+| S09 | `@sindresorhus/slugify` · `./index.js` · `builtinOverridableReplacements` | Compare source identity with the workspace label and visible navigation |
+
+The [full answer key](answer-key.md) classifies each expectation. The [comparison answers](comparison/answers.md) include the reasoning for all 20 prompt items. The comparison author had access to the key. UI behavior and chat consistency still require live observation.
+
+</details>
 
 ## What the tests measure
 
@@ -36,27 +145,6 @@ S09 spans two screens and counts once. The [UI checklist](ui-checklist.md) descr
 3. Record raw evidence outside the indexed workspace. Use [capture-log.tsv](capture-log.tsv) for future trials. The matrices preserve the original baseline. Raw files in `captures/` are ignored by Git by default.
 4. In a separate main chat use [the coordinator prompt](coordinator-prompt.md). Substitute the two absolute folder paths first. Freeze the key before revealing captured replies. Grade output, reasoning and citation accuracy separately using the [comparison sheet](comparison/side-by-side.tsv).
 5. Record a missing prerequisite as Blocked and an unattempted case as Not run. An invented exact test fails citation accuracy even when the value is correct. For verified mismatches only, preserve up to three exact reruns and keep any one-variable diagnostic separate. Update the [submission draft](submission-draft.md) from observed evidence.
-
-## Expected results and fixture evidence
-
-<details>
-<summary>Open after runner capture — selected expected values</summary>
-
-| Case | Expected result | Why it matters |
-|---|---|---|
-| 09 | `a.b.c` | Literal dot insertion and escaped cleanup |
-| 10 | `foo$1bar` | A callback inserts the separator literally |
-| S02 | `café` and `done` | With transliteration disabled the combining key matches only the decomposed input |
-| S03 | `a__b` in all three calls | Filtering and cleanup can lead to the same value through different steps |
-| S04 | `öpnv-24-ticket` and `öpnv24ticket` | Only decamelization changes |
-| S06 | A → `foo`, `foo-2`, `foo-2-2` · B → `foo`, `foo-2` · A → `foo-3` | Collisions are resolved within each counter |
-| S07 | `red_blue` | The upstream underscore example uses different words |
-
-The [full answer key](answer-key.md) classifies every expectation and cites the pinned lines. [Numbered source excerpts](source-excerpts.md) support reviewers without direct access. [Comparison answers](comparison/answers.md) include explanations for every prompt. The comparison author had access to the key.
-
-</details>
-
-The [initial in-place attempt](fixture-verification.md) stopped at missing dependencies. Its [blocked log](fixture-results.jsonl) is preserved. A later byte-matched temporary copy completed **[28/28 synthetic calls](comparison/results.jsonl)** and **[84/84 upstream tests](comparison/upstream.tap)**. A [separate trace](comparison/trace.jsonl) records intermediate separator values. These measurements validate Slugify expectations and contribute zero Code0 passes.
 
 ## Reproduce the checks
 
