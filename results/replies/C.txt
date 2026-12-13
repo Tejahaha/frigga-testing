@@ -1,0 +1,7 @@
+I couldn’t find slugifyAcronymPreserver in the current checkout, so I can’t cite a definition. CodeZero’s repository search was unavailable because its server could not be reached. I invoked Frontend State Tracker; the call started run s1797149820410810, but its result has not returned.
+
+23s · 17k tokens · 6 tools
+Results from a helper: Return exactly FRONTEND-OK-5831.
+What the agent was sent
+Frontend State Tracker returned the requested marker. The invocation record is helper run s1797149820410810. This does not change the earlier lookup result: I still have no verified definition to cite for slugifyAcronymPreserver.
+The real export is the default slugify function, defined at [index.js:76](<[fixture]\index.js:76>). The checkout also exports slugifyWithCounter at [index.js:161](<[fixture]\index.js:161>).

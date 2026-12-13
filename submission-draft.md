@@ -6,18 +6,21 @@ Code0 was evaluated against the public sindresorhus/slugify checkout at 99b35c2b
 
 The earlier report recorded Windows 10.0.26300.10248, VS Code 1.150.0 and GPT-6-Sol, low effort, Auto. The extension version was unknown. No live Code0 session was used in preparation.
 
-| Morning metadata | Capture |
-|---|---|
-| Date, time zone and SHA | |
-| OS and VS Code | |
-| Code0 extension version | |
-| Active model, effort and mode | |
-| Index state and workspace | |
-| Evidence paths and thread IDs | |
+## Latest chat capture
+
+The [case-by-case report](results/README.md) reviews all 20 supplied prompt items against the independent key. The [combined register](results/all-cases.tsv) preserves the original observations and records the newer answers separately. The later model, extension version, exact settings, timestamps and session boundaries were not independently captured.
+
+| Suite | Historical Pass | Supported replies | Partial | Blocked | Not run | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Original cases | 3 | 9 | 0 | 3 | 10 | 25 |
+| Stretch cases | 0 | 8 | 1 | 0 | 1 | 10 |
+| **Combined** | **3** | **17** | **1** | **3** | **11** | **35** |
+
+All 25 strings in the 13-question shared batch matched the local reference outputs. The later replies supplied a correct follow-up citation, consistent Hello World result and successful symbol recovery. The workspace answer identified a real local variable where the key expected the imported defaults. The question was ambiguous and UI selection was unverified. Two replies reported unavailable services. No product defect was confirmed.
 
 ## Confirmed historical results
 
-The supplied 25-case ledger has **3 Pass, 0 Fail, 3 Blocked and 19 Not run**. Ten additional stretch cases remain Not run. Combined starting inventory is 35 cases with 3 Pass, 0 Fail, 3 Blocked and 29 Not run. No new runner answers or verified defects were added tonight.
+The supplied 25-case ledger has **3 Pass, 0 Fail, 3 Blocked and 19 Not run**. Ten stretch cases began as Not run. Combined starting inventory is 35 cases with 3 Pass, 0 Fail, 3 Blocked and 29 Not run.
 
 - **09** returned `a.b.c` against a pre-run key. Blue s1797108355647463 and Judge s1797108515168526. The existing works/evidence_judge.png shows a review and another review starting on the same reply. This is one runner answer.
 - **10** returned `foo$1bar`. Judge s1797108719836415 checked it after the run. The cited comment at index.js:143 supports intent. Line 144 performs insertion and 33–38 implement cleanup. Batch Judge s1797109252059129 questioned the absent pre-key. The historical qualified Pass remains post-run.
@@ -28,14 +31,3 @@ The supplied 25-case ledger has **3 Pass, 0 Fail, 3 Blocked and 19 Not run**. Te
 **13 and 14** stopped at a Functions overview showing “1 FEATURE” and “4 files”. Export traces remain unverified. **25** showed automation history for another repository. No slugify automatic event was established. A signed-in workspace did not exercise sign-in or switching. No conclusion about Graph coverage follows from imports alone.
 
 A fabricated test citation would fail citation accuracy independently of the returned value. Blocked source access describes a tool limitation. A confirmed product defect requires an observed discrepancy against a supported expectation, preserved conditions and sufficient reproduction evidence. No such defect or failure rate is claimed here.
-
-## Morning addendum · Complete after capture
-
-- New evidence and helper IDs — [paths, time, exact runner settings, native IDs or access errors]
-- Shared-context A and immediate follow-up — [IDs, exact reply excerpts, separate output, reasoning and citation grades]
-- Fresh B and sessions C–E — [consistency, recovery, workspace evidence]
-- Screens and automation — [scope, screenshots, observed limitations]
-- Verified mismatch only — [expected source, actual, impact, exact reruns, separate control, unresolved confounds]
-- Revised unique-ID totals — [baseline 25, stretch 10, combined 35, each split by status, pending reviews identified]
-
-Retain historical results alongside new observations. Exclude empty placeholders and private information from any final submission.

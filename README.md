@@ -8,24 +8,34 @@
 
 </div>
 
-Code0 answered both separator questions correctly. The more interesting finding was in the citations. For the literal `$1` separator, Code0 pointed to a comment explaining the intent and the start of a helper. The lines that actually insert and clean up the separator give stronger evidence.
+This assessment tests **Code0’s ability to understand a repository, explain behavior and cite evidence**. It also covers workspace indexing, Functions, Graph, Git Tree, custom helpers and automatic triggers. A pinned copy of Slugify supplies the reference answers.
+
+**[Read the assessment report](results/README.md)** · **[Browse all 35 tests and results](results/all-cases.tsv)** · [Review the replies](results/replies)
 
 > [!IMPORTANT]
 > **Running the assessment yourself?** Open only the Slugify checkout in Code0. Start with [the capture guide](START-HERE.md) and [runner prompts](runner-chat.md). Save the complete replies before reading the answers below.
 
 ## Assessment results
 
-| Code0 cases | Pass | Fail | Blocked | Not run | Total |
-|---|---:|---:|---:|---:|---:|
-| [Original assessment](test-matrix.tsv) | 3 | 0 | 3 | 19 | 25 |
-| [Stretch suite](stretch.tsv) | 0 | 0 | 0 | 10 | 10 |
-| Total | 3 | 0 | 3 | 29 | 35 |
+The latest batch covers **18 case IDs across 20 prompt items**. All 25 individual strings in the first shared response matched the independently executed fixture. The strongest explanations covered Unicode and separator handling. The main gaps were citation precision and missing UI evidence.
+
+| Suite | Historical Pass | Supported replies | Partial | Blocked | Not run | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Original cases | 3 | 9 | 0 | 3 | 10 | 25 |
+| Stretch cases | 0 | 8 | 1 | 0 | 1 | 10 |
+| **Combined** | **3** | **17** | **1** | **3** | **11** | **35** |
+
+The original [25 cases](test-matrix.tsv) and [stretch suite](stretch.tsv) preserve the pre-capture baseline. **Supported** means the answer agrees with source review of the pasted replies. The full report records qualifications for each case. No new native judge verdict or confirmed defect is claimed.
+
+**Why S09 is partial** · The prompt asked for a local replacement-list binding. Code0 named a valid variable, `customReplacements`. The key targeted the imported `builtinOverridableReplacements`. [Both are used](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/index.js#L97-L102). The original wording leaves room for both interpretations, and the UI selection was unverified.
+
+### Pilot findings
 
 **What passed** · Cases 09 and 10 were two real Code0 answers. Case 24 established that the main agent could invoke configured helpers and return native run IDs.
 
 **What remained blocked** · For 13 and 14, Functions displayed “1 FEATURE” and “4 files” without either requested export trace. For 25, automation history belonged to another repository. I could verify manual invocation only.
 
-**What remains open** · The original batch prepared 19 further checks. The ten stretch cases expand coverage. No verified mismatch warranted a Failure Reproducer run. The available evidence is too limited to estimate a product-wide failure rate.
+**What remains open** · The new replies report repository service access issues in C and E. Eleven checks still need a first run. See the [domain breakdown](results/README.md#test-domains) for the evidence behind each status.
 
 ## Helper workflow
 
@@ -103,7 +113,7 @@ One useful finding was that **three different operations produced the same outpu
 | `a____b` with `preserveCharacters: ['_']` | `a____b` | `a__b` | Cleanup collapses two surviving separator units |
 
 <details>
-<summary>Reference answers for the remaining chat prompts · open after capture</summary>
+<summary>Reference answers for the captured chat prompts · open after capture</summary>
 
 | Cases | Reference answer | What to check |
 |---|---|---|
@@ -156,6 +166,7 @@ From the Slugify root at `99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7`, run the rea
 git rev-parse HEAD
 node ../frigga-testing/verify-package.mjs
 node ../frigga-testing/verify-comparison.mjs
+node ../frigga-testing/verify-results.mjs
 ```
 
 Follow the [isolated reproduction procedure](comparison/answers.md#reproduction-and-scope) to execute the fixture again. The script verifies the SHA and compares the copied source bytes before importing. Preserve fresh results separately. The initial validator deliberately checks the historical blocked log. The comparison validator checks the later successful run.

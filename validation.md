@@ -10,3 +10,7 @@ From the slugify root run `node ..\frigga-testing\verify-package.mjs` against th
 Do not sum evidence events as independent product observations. The original historical evidence comes from the supplied ledger and two existing pilot screenshots. No new screenshot or runner ID is implied.
 
 The [subsequent isolated comparison](comparison/answers.md) succeeded. The historical blocked log remains unchanged apart from path redaction.
+
+## Published capture review
+
+From the fixture root, run `node ../frigga-testing/verify-results.mjs` to check the combined register against the original matrices, linked response excerpts and published totals. This checks data integrity. The [report](results/README.md) explains the human-readable grading and its limits.

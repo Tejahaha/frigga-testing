@@ -1,5 +1,7 @@
 # Morning capture · Code0 on slugify
 
+**Reading the results?** Go to the [assessment report](results/README.md) or [all 35 tests](results/all-cases.tsv). The instructions below are for a future run.
+
 Open the report outside the indexed workspace. Keep the key, matrices, excerpts and coordinator out of runner context. Save evidence beside this file in captures/. Leave the clone and works/ alone.
 
 ## Fastest defensible route

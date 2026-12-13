@@ -1,0 +1,1 @@
+[21] The exact assertion is at test.js:30: it expects slugify('APISection') to return 'api-section'. The acronym-splitting rule is implemented at index.js:12, 20–21.

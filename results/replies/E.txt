@@ -1,0 +1,8 @@
+Active workspace: [fixture], as reported by the session’s workspace context. I did not verify a CodeZero UI selection because its server was unreachable.
+
+Source facts from the local working tree: The package is [@sindresorhus/slugify](<[fixture]/package.json:2>), its default runtime export is [./index.js](<[fixture]/package.json:10>), and the implementation’s local replacement-list binding is [let {customReplacements} = options](<[fixture]/index.js:97>). That binding is reassigned to a combined list when transliteration is enabled.
+
+25s · 11k tokens · 7 tools
+Results from a helper: Return exactly FRONTEND-OK-5831.
+What the agent was sent
+The Frontend State Tracker invocation completed as run s1797150046806878 and returned the requested marker. It did not change the workspace findings or any files.
