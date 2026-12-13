@@ -1,0 +1,37 @@
+Source: stored Code0 chat transcript 01a26ea4-c6b7.
+Capture: turns 1 and 2 seen live, displayed 11s, 3.2k tokens, 2 tools and 5s, 966 tokens, 1 tool. The turn 3 reply comes from the stored transcript only. Its stored turn duration is 3.4 s.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:33:46 IST
+
+Read-only. No helpers. Keep the input BlueRiver and options {separator:'_',lowercase:false} for this chat. What is the slug? Cite the source.
+
+--- Code0 reply · 2026-12-13 14:33:47 IST
+
+I’ll check the slugify code and cite the line that determines the result.
+
+--- Code0 reply · 2026-12-13 14:33:56 IST
+
+The slug is **`Blue_River`**. The default decamelization splits `BlueRiver` at the capital `R`; the requested separator joins the words with `_`, and `lowercase: false` preserves the capitals. [Source: index.js](<[fixture]/index.js>)
+
+--- Prompt sent · 2026-12-13 14:34:30 IST
+
+Read-only. No helpers. What Node engine range does this package declare? Cite the manifest.
+
+--- Code0 reply · 2026-12-13 14:34:31 IST
+
+I’ll read the package manifest and cite its `engines` field.
+
+--- Code0 reply · 2026-12-13 14:34:35 IST
+
+The package declares **Node.js `>=22`** in the manifest’s `engines.node` field. [Source: package.json](<[fixture]/package.json>)
+
+--- Prompt sent · 2026-12-13 14:34:52 IST
+
+Read-only. No helpers. Return to our original example. Keep its input and options, adding only decamelize:false. Give the new output and explain what changed with citations.
+
+--- Code0 reply · 2026-12-13 14:34:56 IST
+
+With `BlueRiver` and `{separator: '_', lowercase: false, decamelize: false}`, the output is **`BlueRiver`**.
+
+Previously, the default `decamelize: true` split the capital `R` into a word boundary, producing `Blue_River`. Setting it to `false` skips that split. No separator is inserted, and `lowercase: false` keeps the capitals. [Source: index.js](<[fixture]/index.js>)

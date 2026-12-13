@@ -1,0 +1,34 @@
+Source: web reader output inside stored Code0 chat transcript 01a26e9d-9f25, REL-01 trial 1.
+Excerpt. Long lines are clipped at 230 characters and omissions are marked.
+
+The reader numbered the rendered GitHub page, not the source file. Its "L" numbers match the ranges Code0 then cited.
+  Cited test.js#L1739-L1742   real location test.js:50-51    (file has 746 lines)
+  Cited index.js#L565-L590    real location index.js:5-21    (file has 197 lines)
+  Cited index.js#L739-L775    real location index.js:120-147 (file has 197 lines)
+
+citeturn2view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn1view0","pattern":"getAPIsNow"}); Total lines: 2853
+[…]
+L1739: // A plural acronym remains intact between camel-cased words.
+L1740: 
+L1741: assert.equal(slugify('getAPIsNow'), 'get-apis-now');
+L1742: 
+[…]
+citeturn2view1 [wordlim: 200] Crawled: last week; Content type: text/html; Source: find({"ref_id":"turn1view1","pattern":"decamelize"}); Total lines: 851
+[…]
+L565: // A combining mark belongs to the character before it, so each letter or digit is matched together with its marks. This keeps decomposed (NFD) text in one piece. Titlecase letters (`ǅ`, `ᾼ`) count as uppercase.
+L566: const uppercase = String.raw`[\p{Titlecase_Letter}\p{Uppercase_Letter}]\p{Mark}*`;
+L567: 
+L568: const lowercaseOrDigit = String.raw`[\p{Decimal_Number}\p{Lowercase_Letter}]\p{Mark}*`;
+L569: 
+L570: // Each pattern captures the least leading context it needs, as a greedy quantifier there causes quadratic backtracking on long runs of the same character class.
+[…]
+L754: if (options.lowercase) {
+L755: 
+L756: // The locale is only used without transliteration, as a transliterated string is ASCII and locale-aware lowercasing could make it non-ASCII again, like `I` to `ı` for Turkish.
+L757: 
+L758: string = options.locale && !options.transliterate ? string.toLocaleLowerCase(options.locale) : string.toLowerCase();
+[…]
+L772: string = string.replace(patternSlug, () => options.separator);
+L773: if (options.separator) {
+L774: 
+L775: string = removeMootSeparators(string, options.separator);

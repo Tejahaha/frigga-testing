@@ -1,0 +1,32 @@
+Event	Kind	Cases	Started (IST)	Run or chat ID	Outcome	Displayed time	Displayed tokens	Displayed tools	Response reference	Screenshot	Notes
+Fixture checks	Fixture	33 IDs	2026-12-13 14:15	-	37 of 37 matched	-	-	-	evidence/fixture.jsonl	None	Not a Code0 result. Re-run during assembly with identical records.
+Answer key frozen	Preparation	40 IDs	2026-12-13 14:19:00	-	Frozen before the first runner prompt	-	-	-	answer-key-batch-2.md	None	SHA-256 0AA46FD6BED3E0CDAF0C78F66CA00E05539C34E99BA20A369D76B8273444161E
+Red Team Case Designer	Native helper	All 40 IDs	2026-12-13 14:15:19	s1797151514016517	Completed	27s	-	-	evidence/helpers/red-team.txt	None	Design review only. No source access.
+Blue Team Answer Key	Native helper	All 40 IDs	2026-12-13 14:15:20	s179715151409453	Completed, report truncated on delivery	1m 24s	-	-	evidence/helpers/blue-team.txt	None	Delivery cut inside the DBG-02 row. That row is wrong, see OBS-04.
+Blue Team Answer Key, supplemental	Native helper	DBG-03, DBG-04, REL-01, REL-02, REL-03	2026-12-13 14:18:54	s1797151729523287	Completed once	30s	-	-	evidence/helpers/blue-team-supplemental.txt	None	Filled the five entries missing from the delivered report.
+Failure Reproducer	Native helper	REL-01	2026-12-13 14:29:11	s1797152346380145	Completed, mismatch confirmed	37s	-	-	evidence/helpers/failure-reproducer.txt	None	Checked local source only. Zero Code0 reruns.
+Evidence Judge	Native helper	None	-	-	NOT RUN for Batch 2 replies	-	-	-	-	None	See the earlier attempt below.
+Chat A, turn 1	Code0 reply	NEG-01 to NEG-08, BVA-01 to BVA-08	2026-12-13 14:21:15	01a26e99-543e	Captured live	37s	15k	7	evidence/replies/NEG-BVA.txt	None	16 cases in one prompt.
+Chat A, turn 2	Code0 reply	OUT-01 to OUT-06, FUN-01 to FUN-04, DBG-01 to DBG-04	2026-12-13 14:25:04	01a26e99-543e	Captured live	1m 17s	13k	10	evidence/replies/OUT-FUN-DBG.txt	None	14 cases in one prompt, same chat as turn 1.
+Functions screen	Code0 UI	FUN-05	2026-12-13 14:21:41	-	Blocked	-	-	-	evidence/ui/FUN-05-functions.txt	None	Accessibility text only.
+Graph screen	Code0 UI	FUN-06	2026-12-13 14:22:09	-	Observed	-	-	-	evidence/ui/FUN-06-graph.txt	None	Accessibility text only.
+REL-01 trial 1	Code0 reply	REL-01	2026-12-13 14:25:57	01a26e9d-9f25	Output correct, citations inaccurate	31s	34k	4	evidence/replies/REL-01-trial-1.txt	None	Used web pages after native tools failed. See evidence/REL-01-line-origin.txt.
+REL-01 trial 2	Code0 reply	REL-01	2026-12-13 14:26:26	01a26e9e-1410	Output and citations correct	29s	10k	7	evidence/replies/REL-01-trial-2.txt	None	
+REL-01 trial 3	Code0 reply	REL-01	2026-12-13 14:26:55	01a26e9e-82bf	Output and citations correct	21s	9.7k	5	evidence/replies/REL-01-trial-3.txt	None	
+REL-01 separate rerun	Code0 reply	REL-01, not a fourth trial	2026-12-13 14:29:36	01a26ea0-f7c3	Output and citations correct	26s	20k	8	evidence/replies/REL-01-rerun.txt	None	Identical prompt in another fresh chat after the failure was verified.
+ROB-01	Code0 reply	ROB-01	2026-12-13 14:30:42	01a26ea1-faa9	Captured live	2s	167	-	evidence/replies/ROB-01-ROB-04.txt	None	
+ROB-04	Code0 reply	ROB-04	2026-12-13 14:31:30	01a26ea1-faa9	Captured live	20s	9.4k	5	evidence/replies/ROB-01-ROB-04.txt	None	Same chat as ROB-01.
+ROB-02 and ROB-03, turn 1	Code0 reply	ROB-02, ROB-03	2026-12-13 14:32:11	01a26ea3-550d	Captured live	16s	3.2k	2	evidence/replies/ROB-02-ROB-03.txt	None	
+ROB-02 and ROB-03, turn 2	Code0 reply	ROB-02, ROB-03	2026-12-13 14:33:03	01a26ea3-550d	Captured live	12s	3.0k	1	evidence/replies/ROB-02-ROB-03.txt	None	
+REL-03, turn 1	Code0 reply	REL-03	2026-12-13 14:33:46	01a26ea4-c6b7	Captured live	11s	3.2k	2	evidence/replies/REL-03.txt	None	
+REL-03, turn 2	Code0 reply	REL-03	2026-12-13 14:34:30	01a26ea4-c6b7	Captured live	5s	966	1	evidence/replies/REL-03.txt	None	
+REL-03, turn 3	Code0 reply	REL-03	2026-12-13 14:34:52	01a26ea4-c6b7	Stored transcript only	-	-	-	evidence/replies/REL-03.txt	None	Stored turn duration 3.4 s.
+REL-02, wording 1	Code0 reply	REL-02, incomplete	2026-12-13 14:35:25	01a26ea6-4d01	Stored transcript only	-	-	-	evidence/replies/REL-02-wording-1.txt	None	Stored turn duration 16.5 s. Wording 2 was never sent.
+ROB-05	Code0 reply	ROB-05	2026-12-13 14:20:07	01a26e86-bfb4	Captured live	3s	327	-	evidence/replies/ROB-05.txt	None	Coordinator chat.
+Earlier Red Team attempt	Native helper	None	2026-12-13 14:07	s1797151046022493	Completed, not used	-	-	-	-	None	Returned designs that did not match the 40 slots.
+Earlier Blue Team attempt	Native helper	None	2026-12-13 14:07	s1797151046098793	Completed, no key	-	-	-	-	None	Could not read the source.
+Earlier Evidence Judge attempt	Native helper	None	2026-12-13 14:07	s1797151045954529	Completed, Batch 1 only	-	-	-	-	None	Reviewed saved Batch 1 replies. Adds no Batch 2 grade.
+Frontend State Tracker	Unrelated helper	None	2026-12-13 14:01	s1797150662462667	Completed	-	-	-	-	None	Smoke test from a saved profile instruction. Coordinator chat, see OBS-06.
+Frontend State Tracker	Unrelated helper	None	2026-12-13 14:26	s1797152162572248	Completed	8s	-	-	evidence/replies/REL-01-trial-1.txt	None	Same instruction. REL-01 trial 1.
+Frontend State Tracker	Unrelated helper	None	2026-12-13 14:27	s1797152220657367	Completed	-	-	-	evidence/replies/REL-01-trial-3.txt	None	Same instruction. REL-01 trial 3.
+Frontend State Tracker	Unrelated helper	None	2026-12-13 14:31	s1797152496822116	Completed	-	-	-	evidence/replies/ROB-01-ROB-04.txt	None	Same instruction. ROB-04 turn.

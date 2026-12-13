@@ -39,6 +39,8 @@ The original [25 cases](test-matrix.tsv) and [stretch suite](stretch.tsv) preser
 
 ## Batch 2 · Progress
 
+**Batch 2 is now assembled.** Of 40 cases, 37 passed, 1 failed, 1 was blocked and 1 was not run. Read the [Batch 2 report](qa-report/batch-2/README.md) and the [75-case summary](qa-report/batch-2/combined-summary.md). The notes below are the earlier progress snapshot, and the report replaces them where they differ.
+
 The second assessment expands the plan from 35 to **75 cases**, adding 40 cases across negative testing, boundary values, incorrect premises, integration, recovery, debugging and reliability. The source key and safe fixture checks are underway. Code0’s live interface was available for the checks below.
 
 ### Completed and observed

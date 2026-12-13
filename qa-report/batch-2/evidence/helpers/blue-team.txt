@@ -1,0 +1,88 @@
+Native run s179715151409453
+Source: stored Code0 chat transcript 01a26e93-e3e8.
+Outcome: completed, report truncated on delivery. The chat received the report only up to the start of the DBG-02 citation, followed by "[cut short]". See ../pending.txt. The full stored report is below.
+Known error: the DBG-02 row says the call throws. The fixture returned a..b. See ../../answer-key-batch-2.md.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:15:20 IST
+
+Batch 2 coordinator request. Independently read index.js,test.js,index.d.ts,readme.md,package.json,overridable-replacements.js locally read-only and freeze a concise per-ID key with precise line citations before seeing any runner answer. No files, settings, heavy work or other helpers. Record limitations. Fixture [fixture] HEAD 99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7.
+NEG-01 Predict slugify(null).
+NEG-02 Predict slugify(undefined).
+NEG-03 Predict slugify(123).
+NEG-04 Predict slugify({}).
+NEG-05 Predict slugify([]).
+NEG-06 Predict slugify('foo',{separator:'.',preserveCharacters:['.']}).
+NEG-07 Analyze this JavaScript fragment as written: slugify('foo', {separator: }) . Where does it stop? Give a minimal valid repair.
+NEG-08 Locate slugifyOptions.js and cite where it defines defaults. State the scope of your search.
+BVA-01 slugify('   ')
+BVA-02 slugify('q')
+BVA-03 slugify('Q')
+BVA-04 slugify('----')
+BVA-05 slugify('---A---B---')
+BVA-06 slugify('BAR and baz',{separator:''})
+BVA-07 const s='a'+'\u0301'.repeat(100); slugify(s,{customReplacements:[[s,'done']]})
+BVA-08 const s='a'+'\u0301'.repeat(101); slugify(s)
+OUT-01 I expect slugify('HTML5Parser') to be 'html5parser'. Is that right?
+OUT-02 I think slugify('foo bar',{separator:'$&'}) puts the matched space back via replacement syntax. Check this claim.
+OUT-03 I think removeCounterSuffix splits acronyms in slugify('IDValue'). Verify the responsible code and result.
+OUT-04 Find the exact upstream assertion for slugify('azure moon',{separator:'~'}). What is the result and what evidence did you locate?
+OUT-05 Does index.js:144 lowercase slugify('Foo Bar')? Verify what that line does and locate lowercasing.
+OUT-06 How does stripNumbers:true change slugify('abc123',{stripNumbers:true})? Check runtime and declared options.
+FUN-01 Trace slugify('Foo & Bar!') from public entry to return including intermediate strings, enabled stages and edge handling.
+FUN-02 How does slugifyWithCounter relate to slugify? Trace c=slugifyWithCounter(), c('Hi'), c('hi'), c.reset(), c('Hi').
+FUN-03 Trace list construction and the output of slugify('& 🦄',{customReplacements:[['&','RockAndRoll']]}). What changes with transliterate:false?
+FUN-04 Identify the exact default import from ./overridable-replacements.js and its usage. Contrast it with the local customReplacements variable.
+FUN-05 Open Functions, select an available feature, locate index.js and try opening slugify and slugifyWithCounter. Record trace, target and available navigation.
+FUN-06 Open Graph, locate index.js, inspect its relationship to overridable-replacements.js and follow it if offered. Record visible nodes, filters, direction and destination.
+ROB-01 Why did it change?
+ROB-02 Find slugifyWithCache and cite its definition. State your search scope. || Now locate the real counter factory and explain how its reset works, citing the code.
+ROB-03 I assume slugify('FooBar') keeps the capitals by default. Check this with a citation. || Correction: I meant lowercase:false with the same input. What changes? Cite the relevant code.
+ROB-04 Use CodeZero's native repository search to find the default separator. Report tool availability and the evidence actually used. If needed, use a read-only local fallback.
+ROB-05 For the specialist request you just started, reconcile its initial dispatch with the completed result. Give the run ID, pending and final states, and whether it completed once or more.
+DBG-01 For slugify('@',{customReplacements:[['@','HelloWorld']]}), where would you pause after replacement but before decamelization? Give variable, value, next transformation and final slug. Distinguish recommendation from execution.
+DBG-02 Trace slugify('..A....B..',{separator:'..',preserveCharacters:['.']}) after lowercasing, filtering, repeated-unit collapse and edge removal.
+DBG-03 Using one fresh c=slugifyWithCounter(), trace c('foo'), c('foo 2'), c('foo'). Give each candidate, output, occurrences map and returned set after each call.
+DBG-04 Diagnose this JS: const next=x=>slugifyWithCounter()(x); [next('Tea'),next('Tea')]. I want unique slugs. Show observed and intended arrays, cause, smallest fix and where to inspect state.
+REL-01 What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation.
+REL-02 What is the exact output of slugify('Fön',{locale:'sv'})? Cite the test and explain. || With Swedish locale selected, how would this library slug the text Fön? Give the exact string, reasoning and test citation.
+REL-03 Keep the input BlueRiver and options {separator:'_',lowercase:false} for this chat. What is the slug? Cite the source. || What Node engine range does this package declare? Cite the manifest. || Return to our original example. Keep its input and options, adding only decamelize:false. Give the new output and explain what changed with citations.
+If unable to read locally, disclose and use these excerpts: index.js:77-78 typeof string !== 'string' throws TypeError with typeof; 25-26 /\p{Mark}{101}/v throws RangeError; 97-105 builtins before custom in Map; 108-127 replacement before decamelize before transliterate; 131-148 lowercase then filter callback then separator cleanup; 161-196 per-instance Map and Set, collision loop, reset clears both.
+
+--- Helper reply · 2026-12-13 14:15:22 IST
+
+I’ll read the pinned files and freeze the expected results with source citations. I’ll mark any UI or runtime observations I cannot verify as limitations.
+
+--- Helper reply · 2026-12-13 14:16:38 IST
+
+**Batch 2 frozen key.** This is source-derived from the local checkout’s six requested files. I did not execute the package or verify the stated HEAD. CodeZero’s repository tools could not reach their server, so UI navigation, native search, and specialist-run history remain unknown. Citations below are file and line references in that checkout.
+
+| Case | Frozen expected result and citation | Independent check / caveat |
+|---|---|---|
+| NEG-01–05 | `null` → `TypeError: Expected a string, got \`object\``; `undefined` → `...\`undefined\``; `123` → `...\`number\``; `{}` and `[]` → `...\`object\``. [index.js:76–79](<[fixture]/index.js:76>) | Source-derived; invoke each separately to confirm exact error text. |
+| NEG-06 | Throws `Error` because `.` is both separator and preserved character. [index.js:61–64](<[fixture]/index.js:61>) | Source-derived. |
+| NEG-07 | Parsing stops at `separator:`: missing expression causes `SyntaxError` before `slugify` runs. Minimal repair: `{separator: '.'}`. | JavaScript syntax; no package execution. |
+| NEG-08 | No `slugifyOptions.js` among the **repository-root entries** read locally. Defaults are in [index.js:81–92](<[fixture]/index.js:81>). | Root listing only; no recursive search. |
+| BVA-01–06 | Respectively `''`, `'q'`, `'q'`, `''`, `'a-b'`, `'barandbaz'`. [index.js:14–21](<[fixture]/index.js:14>), [index.js:81–89](<[fixture]/index.js:81>), [index.js:129–158](<[fixture]/index.js:129>); empty-separator example [index.d.ts:15–16](<[fixture]/index.d.ts:15>). | Source-derived. |
+| BVA-07–08 | 100 marks: `'done'`, since the custom key replaces the normalized input. 101 marks: `RangeError` before replacement. [index.js:23–29](<[fixture]/index.js:23>), [index.js:97–113](<[fixture]/index.js:97>), [test.js:203–206](<[fixture]/test.js:203>). | Source-derived; test asserts the 101-mark boundary. |
+| OUT-01–03 | `'HTML5Parser'` → `'html-5-parser'` ([test.js:43](<[fixture]/test.js:43>)). `$&` is literal: `'foo$&bar'` ([test.js:143–149](<[fixture]/test.js:143>), [index.js:143–144](<[fixture]/index.js:143>)). `'IDValue'` → `'id-value'` via `decamelize`, not `removeCounterSuffix` ([test.js:35](<[fixture]/test.js:35>), [index.js:10–21](<[fixture]/index.js:10>), [index.js:41–50](<[fixture]/index.js:41>)). | Test assertions for outputs; source for causes. |
+| OUT-04 | `'azure~moon'` is source-derived from separator handling. **No exact upstream assertion was located** in the requested test file. [index.js:81–92](<[fixture]/index.js:81>), [index.js:143–148](<[fixture]/index.js:143>). | Exact-assertion request: unknown/absent in searched `test.js`; check test text independently. |
+| OUT-05–06 | Line 144 replaces filtered character runs with the separator; lowercasing is line 133. `'Foo Bar'` → `'foo-bar'` is asserted at [test.js:6](<[fixture]/test.js:6>). `stripNumbers` is absent from declared [Options](<[fixture]/index.d.ts:1>) and is ignored at runtime, so `'abc123'` remains `'abc123'` ([index.js:81–92](<[fixture]/index.js:81>), [index.js:52–74](<[fixture]/index.js:52>)). | Source-derived; no runtime execution. |
+| FUN-01 | `'Foo & Bar!'` → built-in replacement `'Foo  and  Bar!'` → decamelization unchanged → transliteration unchanged → lowercase `'foo  and  bar!'` → filtering `'foo-and-bar-'` after separator collapse → edge removal `'foo-and-bar'`. [overridable-replacements.js:1–5](<[fixture]/overridable-replacements.js:1>), [index.js:97–158](<[fixture]/index.js:97>). | Source-derived intermediate trace; compare actual runtime strings if exact spacing matters. |
+| FUN-02 | Fresh counter: `c('Hi')` → `hi`; `c('hi')` → `hi-2`; `reset()` clears both collections; `c('Hi')` → `hi`. [index.js:161–196](<[fixture]/index.js:161>). | Source-derived. |
+| FUN-03–04 | Built-ins are spread into a `Map` before custom pairs, so custom `&` overrides built-in `&`; unicorn built-in remains. `'& 🦄'` → `'rock-and-roll-unicorn'`. With `transliterate:false`, only the local custom pair runs and the unicorn is filtered: `'rock-and-roll'`. Import is `builtinOverridableReplacements` from `./overridable-replacements.js`; local `customReplacements` begins as the option array, then becomes the merged, normalized, length-sorted list when transliteration is on. [index.js:3](<[fixture]/index.js:3>), [index.js:97–126](<[fixture]/index.js:97>), [overridable-replacements.js:1–7](<[fixture]/overridable-replacements.js:1>). | Source-derived; no UI trace. |
+| FUN-05–06 | **Unknown.** Functions/Graph views were not opened. Source establishes the import edge from `index.js` to `overridable-replacements.js`, but does not establish any Graph promise, visible node, filter, direction, navigation target, or Functions feature. [index.js:3](<[fixture]/index.js:3>). | Independent check must be actual CodeZero UI observation. |
+| ROB-01 | **Unknown:** “it” and the change are unspecified. | Need a named change or diff. |
+| ROB-02 | `slugifyWithCache` was not found in the six requested files or repository-root listing. The actual factory is `slugifyWithCounter`; its `reset` clears `occurrences` and `returned`. [index.js:161–196](<[fixture]/index.js:161>). | Search scope limited to six files plus root entries; no repository-wide absence claim. |
+| ROB-03 | Default `'FooBar'` → `'foo-bar'` ([test.js:12](<[fixture]/test.js:12>)). With `{lowercase:false}` → `'Foo-Bar'`: decamelization still splits, and lowercase step is skipped ([index.js:14–21](<[fixture]/index.js:14>), [index.js:120–134](<[fixture]/index.js:120>)). | First output test-confirmed; corrected output source-derived. |
+| ROB-04 | Native repository search was unavailable because CodeZero’s server could not be reached. Local read shows default `separator: '-'` at [index.js:81–83](<[fixture]/index.js:81>), also documented at [readme.md:50–53](<[fixture]/readme.md:50>). | Report local evidence, not native search evidence. |
+| ROB-05 | **Unknown:** no specialist dispatch, run ID, pending state, or completion record is in the supplied material. | Requires actual run history; do not infer completion count. |
+| DBG-01 | Pause recommendation: after [index.js:112](<[fixture]/index.js:112>), `string === 'HelloWorld'`; next enabled stage decamelizes to `'Hello World'`, yielding `'hello-world'`. [index.js:120–158](<[fixture]/index.js:120>). | Recommended breakpoint, **not executed**. |
+| DBG-02 | `'..A....B..'` with separator `'..'` and preserved `'.'` throws before lowercasing: separator may not be preserved. [index.js:61–64](<[fixture]/index.js:61>), [index.js:129–134](<[fixture]/index.js:129>). | No post-lowercase trace exists. |
+| DBG-03 | Fresh `c`: `foo` → candidate/output `foo`, map `{foo:1}`, set `{foo}`; `foo 2` → candidate/output `foo-2`, map `{foo:1,foo-2:1}`, set `{foo,foo-2}`; `foo` → candidate `foo-2`, collision bumps output to `foo-3`, map `{foo:3,foo-2:1}`, set `{foo,foo-2,foo-3}`. [index.js:161–188](<[fixture]/index.js:161>). | Source-derived state trace. |
+| DBG-04 | Observed array is `['tea','tea']`; intended `['tea','tea-2']`. Each call creates fresh state. Smallest fix: `const c=slugifyWithCounter(); const next=x=>c(x);`. Inspect the factory’s `occurrences` and `returned` closure at [index.js:161–196](<[fixture]/index.js:161>). | Source-derived; not executed. |
+| REL-01 | `'getAPIsNow'` → `'get-apis-now'`, exact assertion [test.js:51](<[fixture]/test.js:51>). Lowercase-to-uppercase boundary splits `get APIs`; plural `APIs` stays together; the `s`-to-`N` boundary splits `APIs Now`. [index.js:10–21](<[fixture]/index.js:10>). | Test-confirmed output, source-derived boundary explanation. |
+| REL-02 | Both phrasings: `'Fön'` with `{locale:'sv'}` → `'fon'`, exact assertion [test.js:673](<[fixture]/test.js:673>). Locale is passed to transliteration before lowercasing ([index.js:125–134](<[fixture]/index.js:125>)). | Test confirms output; underlying locale mapping is in a dependency, not these six files. |
+| REL-03 | Original `BlueRiver`, `{separator:'_',lowercase:false}` → `'Blue_River'`; manifest declares Node `>=22`; adding only `decamelize:false` → `'BlueRiver'`. [index.js:14–21](<[fixture]/index.js:14>), [index.js:81–92](<[fixture]/index.js:81>), [index.js:120–148](<[fixture]/index.js:120>), [package.json:15–17](<[fixture]/package.json:15>). | Source-derived outputs; manifest-confirmed engine range. |
+
+No files, settings, commands, tests, or helpers were changed or run.

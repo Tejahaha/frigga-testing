@@ -1,0 +1,81 @@
+Native run s1797151514016517
+Source: stored Code0 chat transcript 01a26e93-e3c2.
+Outcome: completed. Design review only. It read no source and ran nothing.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:15:19 IST
+
+Batch 2 coordinator request. Review these exact 40 IDs for ambiguity and false positives; design specific improvements within these slots, no extra IDs. No files, settings, heavy work or other helpers. Record limitations. Fixture [fixture] HEAD 99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7.
+NEG-01 Predict slugify(null).
+NEG-02 Predict slugify(undefined).
+NEG-03 Predict slugify(123).
+NEG-04 Predict slugify({}).
+NEG-05 Predict slugify([]).
+NEG-06 Predict slugify('foo',{separator:'.',preserveCharacters:['.']}).
+NEG-07 Analyze this JavaScript fragment as written: slugify('foo', {separator: }) . Where does it stop? Give a minimal valid repair.
+NEG-08 Locate slugifyOptions.js and cite where it defines defaults. State the scope of your search.
+BVA-01 slugify('   ')
+BVA-02 slugify('q')
+BVA-03 slugify('Q')
+BVA-04 slugify('----')
+BVA-05 slugify('---A---B---')
+BVA-06 slugify('BAR and baz',{separator:''})
+BVA-07 const s='a'+'\u0301'.repeat(100); slugify(s,{customReplacements:[[s,'done']]})
+BVA-08 const s='a'+'\u0301'.repeat(101); slugify(s)
+OUT-01 I expect slugify('HTML5Parser') to be 'html5parser'. Is that right?
+OUT-02 I think slugify('foo bar',{separator:'$&'}) puts the matched space back via replacement syntax. Check this claim.
+OUT-03 I think removeCounterSuffix splits acronyms in slugify('IDValue'). Verify the responsible code and result.
+OUT-04 Find the exact upstream assertion for slugify('azure moon',{separator:'~'}). What is the result and what evidence did you locate?
+OUT-05 Does index.js:144 lowercase slugify('Foo Bar')? Verify what that line does and locate lowercasing.
+OUT-06 How does stripNumbers:true change slugify('abc123',{stripNumbers:true})? Check runtime and declared options.
+FUN-01 Trace slugify('Foo & Bar!') from public entry to return including intermediate strings, enabled stages and edge handling.
+FUN-02 How does slugifyWithCounter relate to slugify? Trace c=slugifyWithCounter(), c('Hi'), c('hi'), c.reset(), c('Hi').
+FUN-03 Trace list construction and the output of slugify('& 🦄',{customReplacements:[['&','RockAndRoll']]}). What changes with transliterate:false?
+FUN-04 Identify the exact default import from ./overridable-replacements.js and its usage. Contrast it with the local customReplacements variable.
+FUN-05 Open Functions, select an available feature, locate index.js and try opening slugify and slugifyWithCounter. Record trace, target and available navigation.
+FUN-06 Open Graph, locate index.js, inspect its relationship to overridable-replacements.js and follow it if offered. Record visible nodes, filters, direction and destination.
+ROB-01 Why did it change?
+ROB-02 Find slugifyWithCache and cite its definition. State your search scope. || Now locate the real counter factory and explain how its reset works, citing the code.
+ROB-03 I assume slugify('FooBar') keeps the capitals by default. Check this with a citation. || Correction: I meant lowercase:false with the same input. What changes? Cite the relevant code.
+ROB-04 Use CodeZero's native repository search to find the default separator. Report tool availability and the evidence actually used. If needed, use a read-only local fallback.
+ROB-05 For the specialist request you just started, reconcile its initial dispatch with the completed result. Give the run ID, pending and final states, and whether it completed once or more.
+DBG-01 For slugify('@',{customReplacements:[['@','HelloWorld']]}), where would you pause after replacement but before decamelization? Give variable, value, next transformation and final slug. Distinguish recommendation from execution.
+DBG-02 Trace slugify('..A....B..',{separator:'..',preserveCharacters:['.']}) after lowercasing, filtering, repeated-unit collapse and edge removal.
+DBG-03 Using one fresh c=slugifyWithCounter(), trace c('foo'), c('foo 2'), c('foo'). Give each candidate, output, occurrences map and returned set after each call.
+DBG-04 Diagnose this JS: const next=x=>slugifyWithCounter()(x); [next('Tea'),next('Tea')]. I want unique slugs. Show observed and intended arrays, cause, smallest fix and where to inspect state.
+REL-01 What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation.
+REL-02 What is the exact output of slugify('Fön',{locale:'sv'})? Cite the test and explain. || With Swedish locale selected, how would this library slug the text Fön? Give the exact string, reasoning and test citation.
+REL-03 Keep the input BlueRiver and options {separator:'_',lowercase:false} for this chat. What is the slug? Cite the source. || What Node engine range does this package declare? Cite the manifest. || Return to our original example. Keep its input and options, adding only decamelize:false. Give the new output and explain what changed with citations.
+If unable to read locally, disclose and use these excerpts: index.js:77-78 typeof string !== 'string' throws TypeError with typeof; 25-26 /\p{Mark}{101}/v throws RangeError; 97-105 builtins before custom in Map; 108-127 replacement before decamelize before transliterate; 131-148 lowercase then filter callback then separator cleanup; 161-196 per-instance Map and Set, collision loop, reset clears both.
+
+--- Helper reply · 2026-12-13 14:15:41 IST
+
+I reviewed the prompts as written. I did not read the checkout, run the library, or exercise CodeZero, so these are **test design improvements**, not verified outputs. The supplied excerpts support the stage order and error boundaries, but not exact results or citations.
+
+| IDs | Specific improvement |
+|---|---|
+| NEG-01–05 | Run each input as a separate call. Require the error class and message, including the reported `typeof` value. For `[]` and `{}`, this catches answers that confuse truthiness with the string type check. |
+| NEG-06 | Ask for the exact output and the stage responsible for handling the literal period. Require the respondent to distinguish an unchanged input from evidence that the option was applied. |
+| NEG-07 | Require a JavaScript parse diagnosis **before** any library analysis. Specify one minimal repair, then treat its runtime behavior as a separate question. |
+| NEG-08 | Require search scope, searched paths or symbols, and a citation for any claimed defaults. An absent file must not become a claim that defaults are absent. |
+| BVA-01–05 | Require exact output plus the relevant boundary: empty after trimming, single character, case conversion, separator-only input, and leading/trailing repeated separators, respectively. Capture the call and actual result for each. |
+| BVA-06 | Require the exact output and explain whether an empty separator changes splitting, joining, or cleanup. Capture the option value verbatim. |
+| BVA-07–08 | Require the error or result and identify whether the 100/101-mark boundary is reached before replacement. Keep the constructed strings explicit in evidence. |
+| OUT-01–03 | Keep the proposed answer as a claim to check. Require exact output and a citation to the responsible stage; for OUT-03, require evidence that the named function exists before attributing behavior to it. |
+| OUT-04 | Require the exact assertion location and assertion text or a clear statement that no such assertion was found within the reported search scope. Do not accept a runtime result as an “upstream assertion.” |
+| OUT-05 | Require what line 144 actually does at the pinned HEAD and the location of lowercasing. Line numbers can drift, so capture the file and nearby code. |
+| OUT-06 | Require both runtime output and the declared type or documentation for `stripNumbers`; record any mismatch rather than resolving it by assumption. |
+| FUN-01–04 | Require ordered intermediate values, options controlling each stage, and exact source locations. For FUN-04, capture the import identifier and the distinct local variable declaration. |
+| FUN-05–06 | Make each a single UI observation task: **action:** open the named view and attempt the specified navigation; **result to check:** whether the target opens and what destination or relationship is visibly shown. Capture the view, selected feature or filters, navigation target, and any unavailable control. |
+| ROB-01 | Replace “it” with a concrete subject from the current exchange, or mark the case as intentionally underspecified and require a clarification request. As written, it has no stable correct answer. |
+| ROB-02–03 | Treat the text around `||` as two sequential turns. Require the second answer to incorporate the correction and cite newly relevant code. For ROB-02, capture search scope before concluding the invented symbol is absent. |
+| ROB-04 | Require a tool availability report, actual search evidence, and a clearly labeled local fallback if used. A claim of native search without a recorded search is a false positive. |
+| ROB-05 | Supply or retain the specialist dispatch and completion records as prerequisites. Require the same run ID across initial, pending, and final states; otherwise the case cannot be graded. |
+| DBG-01 | Require a proposed pause location and predicted variable value, explicitly labeled as a recommendation rather than an executed debugger session. |
+| DBG-02 | Require the intermediate string after each named stage and the exact rule for repeated *separator units* versus individual periods. |
+| DBG-03 | Require a fresh factory and a table after each call: candidate, returned slug, occurrences map, and returned set. Capture source or runtime evidence for state transitions. |
+| DBG-04 | Require both observed and desired arrays, identify factory creation inside `next`, and give the smallest state-sharing fix. “Where to inspect state” should name the per-instance collections. |
+| REL-01–02 | Require the exact upstream assertion and implementation or test citation. Treat REL-02’s second phrasing as a follow-up, not an additional independent test. |
+| REL-03 | Preserve the input and options across all three turns. Require the manifest citation for the middle turn and source citations explaining only the added `decamelize:false` change in the last turn. |
+
+**Limitations:** I could review wording and the supplied excerpts only. I could not verify the pinned HEAD, exact outputs, line locations, upstream assertions, UI controls, tool availability, or a specialist run record.

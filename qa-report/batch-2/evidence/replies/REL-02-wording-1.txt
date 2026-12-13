@@ -1,0 +1,15 @@
+Source: stored Code0 chat transcript 01a26ea6-4d01.
+Capture: stored transcript only. Live capture was stopped as this reply finished. Stored turn duration is 16.5 s. The second wording was never sent.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:35:25 IST
+
+Read-only. No helpers. What is the exact output of slugify('Fön',{locale:'sv'})? Cite the test and explain.
+
+--- Code0 reply · 2026-12-13 14:35:28 IST
+
+I’ll check the Swedish locale mapping and the test case in the checkout.
+
+--- Code0 reply · 2026-12-13 14:35:41 IST
+
+`slugify('Fön', {locale: 'sv'})` returns **`'fon'`**. The [locale test](<[fixture]/test.js:673>) asserts that exact result. With the Swedish locale, `ö` is transliterated to `o`; the adjacent German test expects `foen` for the same input.

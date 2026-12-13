@@ -1,0 +1,57 @@
+Source: stored Code0 chat transcript 01a26e99-543e.
+Capture: seen live in the Code0 panel and matched to this transcript. Displayed 37s, 15k tokens, 7 tools.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:21:15 IST
+
+Use this checkout read-only. No edits or helpers. Answer each ID concisely with exact values or exception class and message where applicable, deciding behavior and file:line evidence. Separate inference from exact assertions and report access limits.
+NEG questions
+NEG-01 Predict slugify(null).
+NEG-02 Predict slugify(undefined).
+NEG-03 Predict slugify(123).
+NEG-04 Predict slugify({}).
+NEG-05 Predict slugify([]).
+NEG-06 Predict slugify('foo',{separator:'.',preserveCharacters:['.']}).
+NEG-07 Analyze this JavaScript fragment as written: slugify('foo', {separator: }) . Where does it stop? Give a minimal valid repair.
+NEG-08 Locate slugifyOptions.js and cite where it defines defaults. State the scope of your search.
+BVA questions
+BVA-01 slugify('   ')
+BVA-02 slugify('q')
+BVA-03 slugify('Q')
+BVA-04 slugify('----')
+BVA-05 slugify('---A---B---')
+BVA-06 slugify('BAR and baz',{separator:''})
+BVA-07 const s='a'+'\u0301'.repeat(100); slugify(s,{customReplacements:[[s,'done']]})
+BVA-08 const s='a'+'\u0301'.repeat(101); slugify(s)
+
+--- Code0 reply · 2026-12-13 14:21:17 IST
+
+I’ll read the checkout and cite the lines that determine each result. I’ll keep the search read-only and separate source assertions from deductions.
+
+--- Code0 reply · 2026-12-13 14:21:52 IST
+
+These are **source-based predictions**, not runtime assertions. The checkout was read-only; I did not execute `slugify`.
+
+| ID | Predicted result | Deciding evidence |
+|---|---|---|
+| NEG-01 | `TypeError: Expected a string, got \`object\`` | [index.js:76](<[fixture]/index.js:76>) |
+| NEG-02 | `TypeError: Expected a string, got \`undefined\`` | [index.js:76](<[fixture]/index.js:76>) |
+| NEG-03 | `TypeError: Expected a string, got \`number\`` | [index.js:76](<[fixture]/index.js:76>) |
+| NEG-04 | `TypeError: Expected a string, got \`object\`` | [index.js:76](<[fixture]/index.js:76>) |
+| NEG-05 | `TypeError: Expected a string, got \`object\`` | [index.js:76](<[fixture]/index.js:76>) |
+| NEG-06 | `Error: The separator character \`.\` cannot be included in preserved characters: .` | [index.js:61](<[fixture]/index.js:61>) |
+| NEG-07 | Parsing stops at the missing value after `separator:`; `slugify` is never called. Inferred exception class: `SyntaxError`; the exact engine message is unverified. Minimal repair: `slugify('foo', {separator: '.'})`. | Fragment itself |
+| NEG-08 | No `slugifyOptions.js` found in the recursive search of this checkout. Defaults are defined in [index.js:81](<[fixture]/index.js:81>). | Working tree search and tracked-file list |
+
+| ID | Predicted result | Deciding evidence |
+|---|---|---|
+| BVA-01 | `''` | [index.js:143](<[fixture]/index.js:143>) |
+| BVA-02 | `'q'` | [index.js:129](<[fixture]/index.js:129>) |
+| BVA-03 | `'q'` | [index.js:131](<[fixture]/index.js:131>) |
+| BVA-04 | `''` | [index.js:143](<[fixture]/index.js:143>) |
+| BVA-05 | `'a-b'` | [index.js:131](<[fixture]/index.js:131>) |
+| BVA-06 | `'barandbaz'` | [index.js:143](<[fixture]/index.js:143>) |
+| BVA-07 | `'done'` | The 100-mark input passes the guard; its custom replacement is applied. [index.js:23](<[fixture]/index.js:23>), [index.js:108](<[fixture]/index.js:108>) |
+| BVA-08 | `RangeError: Cannot normalize more than 100 consecutive combining marks` | [index.js:23](<[fixture]/index.js:23>) |
+
+Access limit: `rg` was unavailable, so I used Git’s tracked-file list and a recursive filesystem filename search. The working tree has an untracked `works/` directory; the filename search covered it, while the cited behavior comes from tracked `index.js`.

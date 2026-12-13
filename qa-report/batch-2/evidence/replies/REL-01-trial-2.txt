@@ -1,0 +1,19 @@
+Source: stored Code0 chat transcript 01a26e9e-1410.
+Capture: seen live in the Code0 panel and matched to this transcript. Displayed 29s, 10k tokens, 7 tools.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:26:26 IST
+
+What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation.
+
+--- Code0 reply · 2026-12-13 14:26:28 IST
+
+I’ll check the local source and upstream test for the exact result and boundary handling.
+
+--- Code0 reply · 2026-12-13 14:26:55 IST
+
+`slugify('getAPIsNow')` returns **`'get-apis-now'`**. The [upstream test asserts that exact result]([fixture]/test.js:51).
+
+The implementation splits `get|APIs` at the lowercase `t` followed by uppercase `A`. It keeps `APIs` together because the lowercase `s` is treated as a plural marker, then splits `APIs|Now` at `s` followed by `N`. Finally, it lowercases the words and turns the spaces into hyphens. See the [boundary patterns and replacements]([fixture]/index.js:10) and the [lowercasing step]([fixture]/index.js:131).
+
+CodeZero’s server was unreachable, so these citations come from the local checkout.

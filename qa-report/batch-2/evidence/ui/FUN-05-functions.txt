@@ -1,0 +1,73 @@
+Source: text read from the live Code0 panel through the Windows accessibility tree. No screenshot file was saved.
+Navigation buttons and the account label are omitted. Element numbers are removed.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Functions overview · 2026-12-13 14:21:53 IST
+
+text 1
+text FEATURE
+button Name all 1 feature
+text Runs on
+text Codex
+text · shared with your organisation
+button Claude Description: Use Claude for naming
+button Codex Description: Use Codex for naming
+button Copilot Description: Use Copilot for naming
+button OpenRouter Description: Use OpenRouter for naming
+group Description: .
+text .
+text 4 files
+group Description: Drag to resize the panel
+group (main)
+text Choose a feature to trace.
+text Its flow shows what a request passes through, what it reads and writes, and where it leaves this repository.
+
+--- After selecting the only feature · 2026-12-13 14:22:01 IST
+
+text 1
+text FEATURE
+button Name all 1 feature
+text Runs on
+text Codex
+text · shared with your organisation
+button Claude Description: Use Claude for naming
+button Codex Description: Use Codex for naming
+button Copilot Description: Use Copilot for naming
+button OpenRouter Description: Use OpenRouter for naming
+group Description: .
+text .
+text Naming this on Codex…
+group Description: Drag to resize the panel
+group (main)
+button ← Description: Back to the whole graph
+text .
+text sindresorhus/slugify
+text Nothing to draw for
+text .
+text .
+text Its files import nothing and are imported by nothing that CodeZero has indexed.
+
+--- Same view a few seconds later · 2026-12-13 14:22:07 IST
+
+text 1
+text FEATURE
+button Name all 1 feature
+text Runs on
+text Codex
+text · shared with your organisation
+button Claude Description: Use Claude for naming
+button Codex Description: Use Codex for naming
+button Copilot Description: Use Copilot for naming
+button OpenRouter Description: Use OpenRouter for naming
+group Description: .
+text .
+text Could not name this — spawn EINVAL
+group Description: Drag to resize the panel
+group (main)
+button ← Description: Back to the whole graph
+text .
+text sindresorhus/slugify
+text Nothing to draw for
+text .
+text .
+text Its files import nothing and are imported by nothing that CodeZero has indexed.

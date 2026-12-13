@@ -1,0 +1,17 @@
+Source: stored Code0 chat transcript 01a26ea0-f7c3.
+Capture: seen live in the Code0 panel and matched to this transcript. Displayed 26s, 20k tokens, 8 tools.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:29:36 IST
+
+What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation.
+
+--- Code0 reply · 2026-12-13 14:29:37 IST
+
+I’ll check the upstream implementation and test assertion for that exact input.
+
+--- Code0 reply · 2026-12-13 14:30:01 IST
+
+`slugify('getAPIsNow')` returns **`'get-apis-now'`**. The [exact upstream assertion](<[fixture]/test.js:51>) confirms it.
+
+The first boundary is `get|APIs`: the lowercase `t` followed by uppercase `A` triggers the [word-to-uppercase rule](<[fixture]/index.js:11>). The second is `APIs|Now`: the [acronym-to-word rule](<[fixture]/index.js:12>) keeps the plural `s` with `API` and separates the following `N`. Decamelization inserts spaces at those boundaries; [lowercasing and separator replacement](<[fixture]/index.js:129>) produce `get-apis-now`.

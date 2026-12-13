@@ -1,0 +1,13 @@
+.editorconfig
+.gitattributes
+.github/security.md
+.github/workflows/main.yml
+.gitignore
+.npmrc
+index.d.ts
+index.js
+license
+overridable-replacements.js
+package.json
+readme.md
+test.js

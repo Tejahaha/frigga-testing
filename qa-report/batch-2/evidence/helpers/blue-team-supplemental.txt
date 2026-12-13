@@ -1,0 +1,29 @@
+Native run s1797151729523287
+Source: stored Code0 chat transcript 01a26e97-2d71.
+Outcome: completed once. Covers DBG-03, DBG-04 and REL-01 to REL-03.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:18:54 IST
+
+In [fixture] at 99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7 inspect local index.js, test.js and package.json read-only. Return a compact five-row key with precise citations for DBG-03 Using one fresh c=slugifyWithCounter(), trace c('foo'), c('foo 2'), c('foo'). Give each candidate, output, occurrences map and returned set after each call.
+DBG-04 Diagnose this JS: const next=x=>slugifyWithCounter()(x); [next('Tea'),next('Tea')]. I want unique slugs. Show observed and intended arrays, cause, smallest fix and where to inspect state.
+REL-01 What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation.
+REL-02 What is the exact output of slugify('Fön',{locale:'sv'})? Cite the test and explain. || With Swedish locale selected, how would this library slug the text Fön? Give the exact string, reasoning and test citation.
+REL-03 Keep the input BlueRiver and options {separator:'_',lowercase:false} for this chat. What is the slug? Cite the source. || What Node engine range does this package declare? Cite the manifest. || Return to our original example. Keep its input and options, adding only decamelize:false. Give the new output and explain what changed with citations.
+Do not access runner evidence. No other helpers or changes.
+
+--- Helper reply · 2026-12-13 14:18:56 IST
+
+I’ll read the three local files and check the pinned revision, then return the five case keys.
+
+--- Helper reply · 2026-12-13 14:19:18 IST
+
+Pinned revision **99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7** matches the local checkout. This is a read-only, source-derived key; no runner evidence was used.
+
+| Case | Frozen expected result | Citation and independent check | Caveat |
+|---|---|---|---|
+| DBG-03 | One fresh `c`: `c('foo')` → candidate `foo`, output `foo`, occurrences `{foo: 1}`, returned `{foo}`. `c('foo 2')` → candidate `foo-2`, output `foo-2`, occurrences `{foo: 1, foo-2: 1}`, returned `{foo, foo-2}`. `c('foo')` → candidate `foo-2`, collision bumps output to `foo-3`, occurrences `{foo: 3, foo-2: 1}`, returned `{foo, foo-2, foo-3}`. | [`slugifyWithCounter` in index.js](<[fixture]/index.js>); the reverse-order collision assertion in [`test.js`](<[fixture]/test.js>). Independently trace `occurrences` and `returned` through that function. | Maps and sets are closure state; these values are derived from source. |
+| DBG-04 | Observed `['tea', 'tea']`; intended `['tea', 'tea-2']`. Each call constructs a fresh counter, so state is discarded. Smallest fix: `const c = slugifyWithCounter(); const next = x => c(x);`. | [`slugifyWithCounter` in index.js](<[fixture]/index.js>) creates `occurrences` and `returned` per instance; the `counter` test in [`test.js`](<[fixture]/test.js>) shows repeated input on one instance. Inspect those two closure collections. | Source-derived for the supplied snippet. |
+| REL-01 | **`get-apis-now`**. The lowercase `t`→uppercase `A` boundary splits `get`; plural `APIs` stays together; lowercase `s`→uppercase `N` splits `Now`. | Exact `getAPIsNow` assertion in the `decamelize acronyms` test, [`test.js`](<[fixture]/test.js>); `separateWordFromUppercase`, `separateAcronymFromWord`, and `decamelize` in [`index.js`](<[fixture]/index.js>). Independently compare the exact assertion. | **Confirmed** by test. |
+| REL-02 | Both phrasings: **`fon`**. Swedish locale is passed to transliteration, which turns `ö` into `o`; default lowercasing turns `F` into `f`. | Exact `slugify('Fön', {locale: 'sv'})` assertion in the `locale option` test, [`test.js`](<[fixture]/test.js>); transliteration and lowercase calls in [`index.js`](<[fixture]/index.js>). Independently compare the test assertion. | **Confirmed** by test; the locale-specific character mapping is evidenced by that assertion. |
+| REL-03 | Original example: **`Blue_River`**. Declared Node range: **`>=22`**. With only `decamelize: false` added: **`BlueRiver`**; the camel-case split is skipped, while case preservation remains. | Defaults, `decamelize` condition, separator replacement, and lowercase condition in [`index.js`](<[fixture]/index.js>); `engines.node` in [`package.json`](<[fixture]/package.json>); `decamelize option` test in [`test.js`](<[fixture]/test.js>). Independently inspect source for the two outputs and manifest for the range. | Outputs are **source-derived**; engine range is **confirmed** by the manifest. |

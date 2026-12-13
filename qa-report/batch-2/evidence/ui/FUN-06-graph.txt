@@ -1,0 +1,41 @@
+Source: text read from the live Code0 panel through the Windows accessibility tree. No screenshot file was saved.
+Navigation buttons and the account label are omitted. Element numbers are removed.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Graph, Files grouping, repository filter sindresorhus/slugify · 2026-12-13 14:23:28 IST
+
+text 
+combo box (settable, string) Value: Message
+text field (edit) (settable, string) Search commit messages… Description: Search commit messages…
+button (disabled) Search
+group (main)
+button Modules
+button Files
+combo box (settable, string) Value: sindresorhus/slugify
+checkbox (check box) (settable, string) third-party
+checkbox (check box) (settable, string) data
+button (disabled) Verify inferred edges Description: Every inferred edge here is verified, or there are none.
+button Reset view
+image (graphic)
+image (graphics symbol) imports ×1 Description: imports ×1
+image (graphics symbol) imports ×1 Description: imports ×1
+group sindresorhus/slugify / index.js 2 symbols · 1 in · 1 out Description: sindresorhus/slugify / index.js 2 symbols · 1 in · 1 out
+text index.js
+group sindresorhus/slugify / overridable-replacements.js 0 symbols · 1 in · 0 out Description: sindresorhus/slugify / overridable-replacements.js 0 symbols · 1 in · 0 out
+text overridable-replacements.js
+group sindresorhus/slugify / test.js 0 symbols · 0 in · 1 out Description: sindresorhus/slugify / test.js 0 symbols · 0 in · 1 out
+text test.js
+text TOP-LEVEL FOLDERS
+text index.js
+text overridable-replacements.js
+text test.js
+image (graphic)
+text arrow points at what is depended on
+text size = connections
+text 3
+text nodes ·
+text 2
+text edges
+text ·
+button 2 unconnected hidden
+text · no service-to-service edges found, so repositories appear as separate clusters

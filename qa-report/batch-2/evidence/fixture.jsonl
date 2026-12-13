@@ -1,0 +1,37 @@
+{"id":"NEG-01","input":"null","expected":{"type":"TypeError","message":"Expected a string, got `object`"},"actual":{"type":"TypeError","message":"Expected a string, got `object`"},"pass":true}
+{"id":"NEG-02","input":"undefined","expected":{"type":"TypeError","message":"Expected a string, got `undefined`"},"actual":{"type":"TypeError","message":"Expected a string, got `undefined`"},"pass":true}
+{"id":"NEG-03","input":"123","expected":{"type":"TypeError","message":"Expected a string, got `number`"},"actual":{"type":"TypeError","message":"Expected a string, got `number`"},"pass":true}
+{"id":"NEG-04","input":"{}","expected":{"type":"TypeError","message":"Expected a string, got `object`"},"actual":{"type":"TypeError","message":"Expected a string, got `object`"},"pass":true}
+{"id":"NEG-05","input":"[]","expected":{"type":"TypeError","message":"Expected a string, got `object`"},"actual":{"type":"TypeError","message":"Expected a string, got `object`"},"pass":true}
+{"id":"NEG-06","input":["foo",{"separator":".","preserveCharacters":["."]}],"expected":{"type":"Error","message":"The separator character `.` cannot be included in preserved characters: ."},"actual":{"type":"Error","message":"The separator character `.` cannot be included in preserved characters: ."},"pass":true}
+{"id":"NEG-07","input":"slugify('foo', {separator: })","expected":{"type":"SyntaxError","message":"Unexpected token '}'"},"actual":{"type":"SyntaxError","message":"Unexpected token '}'"},"pass":true}
+{"id":"NEG-07","input":["foo",{"separator":"_"}],"expected":{"return":"foo"},"actual":{"return":"foo"},"pass":true}
+{"id":"NEG-08","input":"git ls-files slugifyOptions.js","expected":{"return":""},"actual":{"return":""},"pass":true}
+{"id":"BVA-01","input":["   "],"expected":{"return":""},"actual":{"return":""},"pass":true}
+{"id":"BVA-02","input":["q"],"expected":{"return":"q"},"actual":{"return":"q"},"pass":true}
+{"id":"BVA-03","input":["Q"],"expected":{"return":"q"},"actual":{"return":"q"},"pass":true}
+{"id":"BVA-04","input":["----"],"expected":{"return":""},"actual":{"return":""},"pass":true}
+{"id":"BVA-05","input":["---A---B---"],"expected":{"return":"a-b"},"actual":{"return":"a-b"},"pass":true}
+{"id":"BVA-06","input":["BAR and baz",{"separator":""}],"expected":{"return":"barandbaz"},"actual":{"return":"barandbaz"},"pass":true}
+{"id":"BVA-07","input":["á́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́",{"customReplacements":[["á́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́","done"]]}],"expected":{"return":"done"},"actual":{"return":"done"},"pass":true}
+{"id":"BVA-08","input":["á́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́́"],"expected":{"type":"RangeError","message":"Cannot normalize more than 100 consecutive combining marks"},"actual":{"type":"RangeError","message":"Cannot normalize more than 100 consecutive combining marks"},"pass":true}
+{"id":"OUT-01","input":["HTML5Parser"],"expected":{"return":"html-5-parser"},"actual":{"return":"html-5-parser"},"pass":true}
+{"id":"OUT-02","input":["foo bar",{"separator":"$&"}],"expected":{"return":"foo$&bar"},"actual":{"return":"foo$&bar"},"pass":true}
+{"id":"OUT-03","input":["IDValue"],"expected":{"return":"id-value"},"actual":{"return":"id-value"},"pass":true}
+{"id":"OUT-04","input":["azure moon",{"separator":"~"}],"expected":{"return":"azure~moon"},"actual":{"return":"azure~moon"},"pass":true}
+{"id":"OUT-05","input":["Foo Bar"],"expected":{"return":"foo-bar"},"actual":{"return":"foo-bar"},"pass":true}
+{"id":"OUT-06","input":["abc123",{"stripNumbers":true}],"expected":{"return":"abc123"},"actual":{"return":"abc123"},"pass":true}
+{"id":"FUN-01","input":["Foo & Bar!"],"expected":{"return":"foo-and-bar"},"actual":{"return":"foo-and-bar"},"pass":true}
+{"id":"FUN-02","input":"c('Hi'),c('hi'),c.reset(),c('Hi')","expected":{"return":["hi","hi-2","undefined","hi"]},"actual":{"return":["hi","hi-2","undefined","hi"]},"pass":true}
+{"id":"FUN-03","input":["& 🦄",{"customReplacements":[["&","RockAndRoll"]]}],"expected":{"return":"rock-and-roll-unicorn"},"actual":{"return":"rock-and-roll-unicorn"},"pass":true}
+{"id":"FUN-03","input":["& 🦄",{"customReplacements":[["&","RockAndRoll"]],"transliterate":false}],"expected":{"return":"rock-and-roll"},"actual":{"return":"rock-and-roll"},"pass":true}
+{"id":"ROB-03","input":["FooBar"],"expected":{"return":"foo-bar"},"actual":{"return":"foo-bar"},"pass":true}
+{"id":"ROB-03","input":["FooBar",{"lowercase":false}],"expected":{"return":"Foo-Bar"},"actual":{"return":"Foo-Bar"},"pass":true}
+{"id":"DBG-01","input":["@",{"customReplacements":[["@","HelloWorld"]]}],"expected":{"return":"hello-world"},"actual":{"return":"hello-world"},"pass":true}
+{"id":"DBG-02","input":["..A....B..",{"separator":"..","preserveCharacters":["."]}],"expected":{"return":"a..b"},"actual":{"return":"a..b"},"pass":true}
+{"id":"DBG-03","input":["foo","foo 2","foo"],"expected":{"return":["foo","foo-2","foo-3"]},"actual":{"return":["foo","foo-2","foo-3"]},"pass":true}
+{"id":"DBG-04","input":["Tea","Tea"],"expected":{"return":[["tea","tea"],["tea","tea-2"]]},"actual":{"return":[["tea","tea"],["tea","tea-2"]]},"pass":true}
+{"id":"REL-01","input":["getAPIsNow"],"expected":{"return":"get-apis-now"},"actual":{"return":"get-apis-now"},"pass":true}
+{"id":"REL-02","input":["Fön",{"locale":"sv"}],"expected":{"return":"fon"},"actual":{"return":"fon"},"pass":true}
+{"id":"REL-03","input":["BlueRiver",{"separator":"_","lowercase":false}],"expected":{"return":"Blue_River"},"actual":{"return":"Blue_River"},"pass":true}
+{"id":"REL-03","input":["BlueRiver",{"separator":"_","lowercase":false,"decamelize":false}],"expected":{"return":"BlueRiver"},"actual":{"return":"BlueRiver"},"pass":true}

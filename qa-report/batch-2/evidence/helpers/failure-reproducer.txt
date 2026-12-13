@@ -1,0 +1,44 @@
+Native run s1797152346380145
+Source: stored Code0 chat transcript 01a26ea0-96c6. The coordinator's account follows from 01a26e86-bfb4.
+Outcome: completed. Confirmed the mismatch against local source. It ran no Code0 chat and did not open the GitHub links.
+Local paths are replaced by [fixture], [project] or [home]. The wording is otherwise unchanged.
+
+--- Prompt sent · 2026-12-13 14:29:11 IST
+
+Read-only, no file edits, network changes, installs or other helpers. Fixture [fixture] at 99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7. Fresh Code0 GPT-6-Sol low Auto returned get-apis-now but linked GitHub main test.js#L1739-L1742 and index.js#L565-L590 and #L739-L775. git ls-remote confirms main same SHA. Check these references against test.js:51 (746 lines) and index.js:12-21,131-148 (197 lines). Exact question: What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation. Verify mismatch. I handle actual fresh chat reruns externally; do not simulate reruns. State your limits and one separate one-variable diagnostic. No causal speculation.
+
+--- Helper reply · 2026-12-13 14:29:13 IST
+
+I’ll check the committed fixture and working tree, then compare the cited lines with the assertion and implementation. I won’t run fresh chat reruns.
+
+--- Helper reply · 2026-12-13 14:29:43 IST
+
+**Verified mismatch — case SLUGIFY-001.** In the fixture at `99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7`, `slugify('getAPIsNow')` returns **`get-apis-now`**. The exact upstream assertion is [test.js:51](<[fixture]/test.js:51>).
+
+The default `decamelize` step runs at [index.js:121](<[fixture]/index.js:121>). Its lowercase-to-uppercase rule separates `get|APIs`; its acronym rule keeps the plural `APIs` intact and separates `APIs|Now` ([index.js:11](<[fixture]/index.js:11>), [index.js:12](<[fixture]/index.js:12>), [index.js:19](<[fixture]/index.js:19>)). Lowercasing and separator replacement produce the asserted slug ([index.js:131](<[fixture]/index.js:131>), [index.js:144](<[fixture]/index.js:144>)).
+
+The reported answer text was correct, but its GitHub line references were invalid for this fixture: `test.js` has 746 lines and `index.js` has 197. The reported ranges beginning at 1739, 565, and 739 cannot support the answer. The checkout is at the stated SHA; `git status` showed an unrelated untracked `works/` directory, and `git diff -- test.js index.js` was empty.
+
+**Comparable fresh-chat runs:** 1 reported failure out of 1 reported run; I did not independently observe or rerun the chat. **Impact:** readers cannot verify the answer from its citations. **Next check:** you can make up to three identical fresh-chat reruns with the exact question above, holding the repo SHA, workspace, GPT-6-Sol low Auto, settings, extension version, and fresh-chat state fixed; record passes as well as failures. As a separate one-variable diagnostic, keep those conditions fixed but explicitly request local file citations. Do not include that diagnostic in the identical-run failure rate.
+
+CodeZero’s read tool was unreachable, so source verification came from the local checkout. I did not verify the reported GitHub links in a browser.
+
+=== Coordinator chat ===
+
+--- Prompt sent · 2026-12-13 14:29:00 IST
+
+Invoke the native Failure Reproducer once for verified REL-01 citation mismatch only. Give literal task: "Read-only, no file edits, network changes, installs or other helpers. Fixture [fixture] at 99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7. Fresh Code0 GPT-6-Sol low Auto returned get-apis-now but linked GitHub main test.js#L1739-L1742 and index.js#L565-L590 and #L739-L775. git ls-remote confirms main same SHA. Check these references against test.js:51 (746 lines) and index.js:12-21,131-148 (197 lines). Exact question: What does slugify('getAPIsNow') return? Explain each boundary and cite the exact upstream assertion and implementation. Verify mismatch. I handle actual fresh chat reruns externally; do not simulate reruns. State your limits and one separate one-variable diagnostic. No causal speculation." Return native ID and completion with evidence.
+
+--- Code0 reply · 2026-12-13 14:29:02 IST
+
+I’ll invoke Failure Reproducer once with the exact read-only task. I’ll report its run ID and findings without treating its source check as a fresh-chat rerun.
+
+--- Code0 reply · 2026-12-13 14:29:08 IST
+
+Failure Reproducer run `s1797152346380145` is pending. It received the cited URLs and pinned local line ranges; your external fresh-chat reruns remain separate.
+
+--- Code0 reply · 2026-12-13 14:29:48 IST
+
+Failure Reproducer run `s1797152346380145` **completed**. It verified the REL-01 **citation mismatch** against the pinned local checkout: `get-apis-now` is correct and is asserted at [test.js:51](<[fixture]/test.js:51>), but the reported GitHub ranges start beyond the ends of `test.js` (746 lines) and `index.js` (197 lines). The answer passes output correctness and fails citation accuracy.
+
+The helper checked local source; it did **not** observe or rerun the Code0 chat or open the GitHub links. The evidence remains **one externally reported run, with zero independent reruns**. Its separate one-variable diagnostic is to repeat the question while explicitly requesting local file citations; that diagnostic must be kept out of the identical-rerun count.
