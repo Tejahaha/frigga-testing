@@ -37,6 +37,49 @@ The original [25 cases](test-matrix.tsv) and [stretch suite](stretch.tsv) preser
 
 **What remains open** · The new replies report repository service access issues in C and E. Eleven checks still need a first run. See the [domain breakdown](results/README.md#test-domains) for the evidence behind each status.
 
+## Batch 2 · Progress
+
+The second assessment expands the plan from 35 to **75 cases**, adding 40 cases across negative testing, boundary values, incorrect premises, integration, recovery, debugging and reliability. The source key and safe fixture checks are underway. Code0’s live interface was available for the checks below.
+
+### Completed and observed
+
+- Confirmed the fixture remains at commit `99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7`. It has no tracked changes; the pre-existing `works/` directory remains untracked.
+- Read the six requested fixture files and the tracked file list.
+- Ran 37 safe, synthetic fixture assertions in the byte-matched isolated runtime. **37/37 passed**, including invalid inputs, exact error types and messages, the 100/101 combining-mark boundary, replacements, counter state and output examples. These are fixture results, not Code0 scores.
+- Sent the 16 invalid-input and boundary questions to a fresh Code0 chat and received source-based predictions. Runtime assertions for the fixture corroborated them. The malformed JavaScript example correctly distinguishes a parser error from a library exception.
+- Sent the six incorrect-premise questions and functional flow questions, then obtained Code0’s counterexample, citation and transformation explanations.
+- Observed Code0 Graph with repository filter `sindresorhus/slugify`. It displayed three file nodes and two import edges. The `index.js` node showed one incoming and one outgoing relationship. This confirms that this checkout’s import is exposed in the observed Graph view.
+- Observed Functions showing one feature and four files. Selecting its feature displayed “Nothing to draw for” the indexed repository. Naming also reported `spawn EINVAL`. These observations explain why a source export alone does not establish an available Functions trace.
+- Ran three fresh chats asking the same `getAPIsNow` question. Each returned `get-apis-now`. One cited nonexistent lines 1739–1742 in a 746-line test file. A later identical rerun cited the correct [test.js:51](https://github.com/sindresorhus/slugify/blob/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7/test.js#L51). Output passed in both cases. Citation accuracy failed once and passed on the rerun. This is one observed citation discrepancy, not evidence of a recurring root cause.
+- Verified the correction and recovery questions. The deliberately ambiguous “Why did it change?” prompt received a request for clarification.
+- Native repository search reported that it could not reach its server. Code0 disclosed this and used local source evidence for the default separator.
+- Completed a Blue Team supplemental key after its first report omitted five requested entries. Its dispatch and completion share run ID `s1797151729523287` and appear once.
+- Invoked Failure Reproducer after verifying the out-of-range citations. It confirmed the source mismatch but could not inspect the earlier Code0 response or run retries. The identical runner rerun was conducted separately and cited the correct assertion.
+
+### Batch 2 helper records
+
+| Helper | Native run ID | Recorded outcome |
+|---|---|---|
+| Red Team Case Designer | `s1797151514016517` | Reviewed ambiguity and false-positive risks for the specified 40 slots. |
+| Blue Team Answer Key | `s179715151409453` | Produced a source-derived key; its displayed report stopped after DBG-02. |
+| Blue Team Answer Key · supplemental | `s1797151729523287` | Supplied the omitted five entries. One pending record and one completion for this ID. |
+| Failure Reproducer | `s1797152346380145` | Confirmed the invalid citation against the local pinned source. It performed no Code0 rerun. |
+| Evidence Judge | — | No Batch 2 native invocation yet. |
+
+Three Frontend State Tracker responses also appeared unsolicited in fresh reliability chats with run IDs `s1797152162572248`, `s1797152220657367` and one ID that was not reliably captured. They are helper responses, not test results. Do not count them as independent reliability trials.
+
+### Still open
+
+- The 40-case matrix, complete per-case source key, batch prompts, evidence log, coverage report, executive summary and combined totals have not yet been assembled.
+- Only 16 of 40 planned runner questions have been sent in their intended batches. The other 24 have no actual Code0 response in this Batch 2 record.
+- The three-chat REL-01 run and its citation rerun were conducted. REL-02 and the multi-turn REL-03 are incomplete.
+- FUN-05 and FUN-06 were checked in the UI. Other requested Git Tree, automatic trigger and helper reconciliation screens have not been fully captured.
+- No screenshot was saved for the Batch 2 screen observations. Latency and token details are recorded only where they appeared in the visible chat transcript.
+- No product defect has been verified. No severity, impact or failure rate is assigned.
+- The fixture installation in place still lacks `escape-string-regexp`. Synthetic checks ran in the separate byte-matched temporary runtime. GitHub-hosted source links were not verified during this continuation.
+
+Status names in the eventual 75-case matrix will follow the assessment brief. Prepared expectations, fixture-only assertions and observed Code0 results must remain distinct. For current Code0 work, use **NOT RUN** until a prompt has actually been sent, **BLOCKED** only when an observed limitation stops it, and **NEEDS REVIEW** for an unresolved interpretation. Supported and failed results require the response and evidence to be recorded.
+
 ## Helper workflow
 
 ### 1 · Establish an independent answer key
